@@ -1,0 +1,45 @@
+import type { MDXComponents } from "mdx/types";
+import { CodeBlock } from "@/components/mdx-code-block";
+import {
+  articleHeading,
+  Callout,
+  Demo,
+  Figure,
+  Table,
+} from "@/components/mdx-content";
+import { Separator } from "@/components/ui/separator";
+import {
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const components: MDXComponents = {
+  Callout,
+  Demo,
+  Figure,
+  h1: articleHeading("h1"),
+  h2: articleHeading("h2"),
+  h3: articleHeading("h3"),
+  h4: articleHeading("h4"),
+  h5: articleHeading("h5"),
+  h6: articleHeading("h6"),
+  hr: Separator,
+  pre: CodeBlock,
+  table: Table,
+  caption: TableCaption,
+  tbody: TableBody,
+  td: TableCell,
+  tfoot: TableFooter,
+  th: TableHead,
+  thead: TableHeader,
+  tr: TableRow,
+};
+
+export function useMDXComponents(): MDXComponents {
+  return components;
+}
