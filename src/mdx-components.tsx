@@ -1,12 +1,12 @@
 import type { MDXComponents } from "mdx/types";
-import { CodeBlock } from "@/components/mdx-code-block";
+import { CodeBlock } from "@/components/mdx/mdx-code-block";
 import {
   articleHeading,
   Callout,
   Demo,
   Figure,
   Table,
-} from "@/components/mdx-content";
+} from "@/components/mdx/mdx-content";
 import { Separator } from "@/components/ui/separator";
 import {
   TableBody,

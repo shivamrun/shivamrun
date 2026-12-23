@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-import { ContactLinks } from "@/components/contact-links";
-import { SiteNav } from "@/components/site-nav";
-import { ThemeSelect } from "@/components/theme-select";
-import { Separator } from "@/components/ui/separator";
+import { ContactLinks } from "@/components/layout/contact-links";
+import { SiteNav } from "@/components/layout/site-nav";
+import { ThemeSelect } from "@/components/layout/theme-select";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 
@@ -22,39 +21,49 @@ export const metadata: Metadata = {
 };
 
 const copyrightYear = new Date().getUTCFullYear();
+const container = "mx-auto w-full max-w-2xl px-4";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={rethinkSans.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${rethinkSans.variable} scheme-light-dark data-[theme=light]:scheme-light data-[theme=dark]:scheme-dark [&.dark]:scheme-dark`}
+      suppressHydrationWarning
+    >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Apply the saved theme before the first paint using a static script. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main-content">
+      <body className="flex min-h-svh flex-col">
+        <a
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-10 focus:bg-background focus:p-2"
+          href="#main-content"
+        >
           Skip to content
         </a>
-        <header className="site-header">
-          <div className="site-width header-inner">
-            <Link className="wordmark" href="/">
-              {site.name}
-            </Link>
-            <SiteNav />
-            <ThemeSelect />
-          </div>
-          <Separator className="site-width" decorative />
+        <header
+          className={`${container} flex flex-wrap items-center gap-3 py-4 [body:has(#home-page)_&]:hidden`}
+        >
+          <Link className="me-auto font-semibold" href="/">
+            {site.name}
+          </Link>
+          <SiteNav />
+          <ThemeSelect />
         </header>
-        <main className="site-width site-main" id="main-content" tabIndex={-1}>
+        <main
+          className={`${container} flex-1 py-6`}
+          id="main-content"
+          tabIndex={-1}
+        >
           {children}
         </main>
-        <footer className="site-footer">
-          <Separator className="site-width" decorative />
-          <div className="site-width footer-inner">
-            <small>
-              © {copyrightYear} {site.ownerName}
-            </small>
-            <ContactLinks includeRss />
-          </div>
+        <footer
+          className={`${container} flex flex-wrap items-center justify-between gap-3 py-4`}
+        >
+          <small>
+            © {copyrightYear} {site.ownerName}
+          </small>
+          <ContactLinks includeRss />
         </footer>
       </body>
     </html>

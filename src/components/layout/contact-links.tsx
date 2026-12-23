@@ -11,12 +11,11 @@ export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
   if (links.length === 0) return null;
 
   return (
-    <ul className="contact-links">
+    <ul className="flex flex-wrap items-center gap-2">
       {links.map(({ label, href }) => (
         <li key={href}>
           <a
             className={buttonVariants({
-              className: "px-0",
               size: "sm",
               variant: "link",
             })}

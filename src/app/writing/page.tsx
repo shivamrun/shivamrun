@@ -1,4 +1,4 @@
-import { PostList } from "@/components/post-list";
+import { PostList } from "@/components/writing/post-list";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getPublishedPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
@@ -12,10 +12,10 @@ export const metadata = pageMetadata({
 export default function WritingPage() {
   return (
     <>
-      <div className="page-intro">
-        <h1>Writing</h1>
+      <div>
+        <h1 className="text-2xl font-semibold wrap-anywhere">Writing</h1>
       </div>
-      <div className="writing-archive">
+      <div className="mt-4">
         <PostList posts={getPublishedPosts()} />
       </div>
     </>

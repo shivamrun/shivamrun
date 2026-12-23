@@ -11,10 +11,7 @@ export function ProjectDetails({ project }: { project: Project }) {
         <ul aria-label="Categories" className="mt-1.5 flex flex-wrap gap-1">
           {categories.map((category) => (
             <li key={category}>
-              <Badge
-                className="h-auto min-h-5 max-w-full whitespace-normal"
-                variant="secondary"
-              >
+              <Badge className="h-auto whitespace-normal" variant="secondary">
                 {category}
               </Badge>
             </li>
@@ -22,19 +19,19 @@ export function ProjectDetails({ project }: { project: Project }) {
         </ul>
       )}
       {milestone && (
-        <p className="project-milestone">
+        <p className="mt-1 text-sm">
           <strong>{milestone.value}</strong> · {milestone.period} ·{" "}
-          <a className="project-inline-link" href={milestone.source}>
+          <a className="underline" href={milestone.source}>
             Source
             <span className="sr-only"> for {project.name} milestone</span>
           </a>
         </p>
       )}
       {links && links.length > 0 && (
-        <ul className="project-links">
+        <ul className="mt-1 flex flex-wrap gap-2 text-sm">
           {links.map(({ label, href }) => (
             <li key={`${label}:${href}`}>
-              <a className="project-inline-link" href={href}>
+              <a className="underline" href={href}>
                 {label}
                 <span className="sr-only"> for {project.name}</span>
               </a>
@@ -53,7 +50,7 @@ export function ProjectCover({ project }: { project: Project }) {
   return (
     <Image
       alt={artwork.alt}
-      className="project-cover"
+      className="mt-4 h-auto max-h-96 max-w-full object-contain"
       height={artwork.height}
       src={artwork.src}
       unoptimized

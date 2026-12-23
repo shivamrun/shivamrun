@@ -1,7 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { type ComponentPropsWithoutRef, isValidElement, useRef } from "react";
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@/components/shared/copy-button";
 
 export function CodeBlock({
   children,
@@ -13,8 +14,8 @@ export function CodeBlock({
     : undefined;
 
   return (
-    <section aria-label="Code block" className="mdx-code-block">
-      <div className="mdx-code-toolbar">
+    <section aria-label="Code block">
+      <div className="flex items-center gap-2 text-sm">
         {language && <span>{language}</span>}
         <CopyButton
           getText={() => pre.current?.textContent ?? ""}
@@ -23,6 +24,7 @@ export function CodeBlock({
       </div>
       <pre
         {...props}
+        className={cn("overflow-x-auto", props.className)}
         ref={pre}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to be able to scroll long code lines.
         tabIndex={0}

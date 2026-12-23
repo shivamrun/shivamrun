@@ -1,7 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCover, ProjectDetails } from "@/components/project-details";
+import { HomeSectionHeading } from "@/components/home/home-section-heading";
+import {
+  ProjectCover,
+  ProjectDetails,
+} from "@/components/projects/project-details";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Item,
@@ -18,7 +22,7 @@ function ProjectRow({ project }: { project: Project }) {
   const cover = project.featured && artwork?.kind === "image" ? artwork : null;
 
   return (
-    <Item className="project-row" render={<li />}>
+    <Item className="items-start" render={<li />}>
       {artwork && !cover && (
         <ItemMedia variant="image">
           <Image
@@ -32,7 +36,10 @@ function ProjectRow({ project }: { project: Project }) {
       )}
       <ItemContent className="min-w-0 gap-0">
         <h3>
-          <Link className="project-title" href={projectHref(project.slug)}>
+          <Link
+            className="font-medium underline"
+            href={projectHref(project.slug)}
+          >
             {project.name}
           </Link>
         </h3>
@@ -49,16 +56,24 @@ function ProjectRow({ project }: { project: Project }) {
 function ProjectSection({
   title,
   entries,
+  showArchiveLink = false,
 }: {
   title: string;
   entries: readonly Project[];
+  showArchiveLink?: boolean;
 }) {
   if (entries.length === 0) return null;
 
   return (
-    <section className="project-section">
-      <h2>{title}</h2>
-      <ItemGroup className="project-list gap-0">
+    <section className="[&+section]:mt-4">
+      {showArchiveLink ? (
+        <HomeSectionHeading href="/projects" title={title}>
+          All projects
+        </HomeSectionHeading>
+      ) : (
+        <h2 className="mb-3 text-xl font-semibold">{title}</h2>
+      )}
+      <ItemGroup>
         {entries.map((project) => (
           <ProjectRow key={project.slug} project={project} />
         ))}
@@ -85,13 +100,17 @@ export function ProjectShowcase({
   );
 
   return (
-    <div className="project-overview">
-      <ProjectSection entries={selected} title="Selected Projects" />
+    <div className={onHome ? undefined : "mt-4"}>
+      <ProjectSection
+        entries={selected}
+        showArchiveLink={onHome}
+        title={onHome ? "Selected works" : "Selected Projects"}
+      />
       <ProjectSection entries={openSource} title="Open Source" />
-      {onHome && (
+      {onHome && selected.length === 0 && (
         <Link
           className={buttonVariants({
-            className: "mt-3.5 px-0",
+            className: "mt-2",
             variant: "link",
           })}
           href="/projects"

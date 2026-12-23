@@ -19,12 +19,14 @@ import { site } from "@/lib/site";
 export function PostDetails({
   post,
   showAuthor = false,
+  className = "mt-1",
 }: {
   post: Post;
   showAuthor?: boolean;
+  className?: string;
 }) {
   return (
-    <div className="post-details">
+    <div className={`${className} text-sm`}>
       <p>
         {showAuthor && <>{post.author} · </>}
         <time dateTime={post.date}>{formatPostDate(post.date)}</time> ·{" "}
@@ -34,10 +36,7 @@ export function PostDetails({
         <ul aria-label="Tags" className="mt-1 flex flex-wrap gap-1">
           {post.tags.map((tag) => (
             <li key={tag}>
-              <Badge
-                className="h-auto min-h-5 max-w-full whitespace-normal"
-                variant="secondary"
-              >
+              <Badge className="h-auto whitespace-normal" variant="secondary">
                 {tag}
               </Badge>
             </li>
@@ -57,7 +56,7 @@ export function PostList({
 }) {
   if (posts.length === 0) {
     return (
-      <Empty className="border px-4 py-8">
+      <Empty>
         <EmptyHeader>
           <EmptyTitle>No posts yet.</EmptyTitle>
         </EmptyHeader>
@@ -76,12 +75,14 @@ export function PostList({
   }
 
   return (
-    <ItemGroup className="post-list gap-0">
+    <ItemGroup>
       {posts.map((post) => (
-        <Item className="post-list-item" key={post.slug} render={<li />}>
+        <Item className="items-start" key={post.slug} render={<li />}>
           <ItemContent className="min-w-0 gap-0">
-            <Heading>
-              <Link href={postHref(post.slug)}>{post.title}</Link>
+            <Heading className="font-medium">
+              <Link className="underline" href={postHref(post.slug)}>
+                {post.title}
+              </Link>
             </Heading>
             <ItemDescription className="line-clamp-none">
               {post.summary}

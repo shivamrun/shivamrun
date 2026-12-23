@@ -2,7 +2,12 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectCover, ProjectDetails } from "@/components/project-details";
+import { Suspense } from "react";
+import { ArticleBody } from "@/components/mdx/mdx-content";
+import {
+  ProjectCover,
+  ProjectDetails,
+} from "@/components/projects/project-details";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
@@ -35,28 +40,38 @@ export async function generateMetadata(
   });
 }
 
-export default async function ProjectPage(props: ProjectPageProps) {
-  const project = await requireProject(props);
-  const Content = project.loadCaseStudy();
-
+export default function ProjectPage(props: ProjectPageProps) {
   return (
-    <article className="article-page project-case-study">
+    <article className="max-w-[65ch]">
       <Link
-        className={buttonVariants({ className: "mb-5 px-0", variant: "link" })}
+        className={buttonVariants({ className: "mb-3", variant: "link" })}
         href="/projects"
       >
         <ArrowLeft aria-hidden="true" data-icon="inline-start" /> Back to
         Projects
       </Link>
-      <header className="page-intro article-intro">
-        <h1>{project.name}</h1>
-        <p>{project.description}</p>
+      <Suspense fallback={<p role="status">Loading project…</p>}>
+        <ProjectContent {...props} />
+      </Suspense>
+    </article>
+  );
+}
+
+async function ProjectContent(props: ProjectPageProps) {
+  const project = await requireProject(props);
+  const Content = project.loadCaseStudy();
+
+  return (
+    <>
+      <header className="mb-3">
+        <h1 className="text-2xl font-semibold wrap-anywhere">{project.name}</h1>
+        <p className="mt-2">{project.description}</p>
       </header>
       <ProjectDetails project={project} />
       <ProjectCover project={project} />
-      <div className="article-body">
+      <ArticleBody>
         <Content />
-      </div>
-    </article>
+      </ArticleBody>
+    </>
   );
 }

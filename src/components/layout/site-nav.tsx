@@ -34,7 +34,7 @@ export function SiteNav() {
                     ? "location"
                     : undefined
               }
-              className="px-2 [&[aria-current]]:underline"
+              className="[&[aria-current]]:underline"
               current={pathname === href}
               render={<Link href={href} />}
             >

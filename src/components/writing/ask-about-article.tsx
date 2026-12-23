@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { CopyButton } from "@/components/copy-button";
+import { CopyButton } from "@/components/shared/copy-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Collapsible,
@@ -36,7 +36,7 @@ export function AskAboutArticle({
   const prompt = `Explain “${title}” by ${author} in plain language. Read the article at ${url}. Summarize the main takeaways and give practical examples. If you cannot access the article, say so and ask me to paste it before summarizing.`;
 
   return (
-    <Collapsible className="article-disclosure article-ask">
+    <Collapsible className="mt-4">
       <CollapsibleTrigger
         className={buttonVariants({
           className: "group w-full justify-between",
@@ -50,8 +50,8 @@ export function AskAboutArticle({
           data-icon="inline-end"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className="article-disclosure-content">
-        <ul className="article-ai-links">
+      <CollapsibleContent className="p-2">
+        <ul className="flex flex-wrap items-center gap-2">
           {providers.map(({ name, url, parameter }) => {
             const target = new URL(url);
             if (parameter) target.searchParams.set(parameter, prompt);
@@ -72,7 +72,7 @@ export function AskAboutArticle({
             );
           })}
         </ul>
-        <div className="article-prompt-actions">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <CopyButton
             getText={() => prompt}
             label="Copy prompt"
@@ -83,7 +83,7 @@ export function AskAboutArticle({
         {manualPrompt && (
           <Textarea
             aria-label="Article prompt"
-            className="mt-3 field-sizing-fixed"
+            className="mt-2"
             readOnly
             rows={4}
             value={manualPrompt}

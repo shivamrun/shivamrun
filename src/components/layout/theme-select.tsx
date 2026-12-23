@@ -21,7 +21,13 @@ export function ThemeSelect() {
   const [theme, setTheme] = useState("system");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme ?? "system");
+    const root = document.documentElement;
+    const readTheme = () => setTheme(root.dataset.theme ?? "system");
+    const observer = new MutationObserver(readTheme);
+
+    readTheme();
+    observer.observe(root, { attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
 
   function changeTheme(value: string | null) {
@@ -42,7 +48,7 @@ export function ThemeSelect() {
 
   return (
     <Select items={themes} onValueChange={changeTheme} value={theme}>
-      <SelectTrigger aria-label="Color theme" className="w-24 shrink-0">
+      <SelectTrigger aria-label="Color theme" className="w-24">
         <SelectValue />
       </SelectTrigger>
       <SelectContent align="end" alignItemWithTrigger={false}>

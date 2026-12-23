@@ -6,6 +6,20 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table as UITable } from "@/components/ui/table";
 
+export function ArticleBody({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className={[
+        "mt-4 space-y-3 wrap-anywhere",
+        "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5",
+        "[&_blockquote]:ps-4 [&_a:not([data-slot=button])]:underline",
+      ].join(" ")}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function Callout({
   children,
   kind = "note",
@@ -37,9 +51,9 @@ export function Figure({
   width: number;
 }) {
   return (
-    <figure className="mdx-figure">
+    <figure>
       <Image alt={alt} height={height} src={src} unoptimized width={width} />
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && <figcaption className="text-sm">{caption}</figcaption>}
     </figure>
   );
 }
@@ -69,7 +83,7 @@ export function Table(props: ComponentPropsWithoutRef<"table">) {
       {...props}
       containerProps={{
         "aria-label": "Scrollable table",
-        className: "mdx-table",
+        className: "max-w-full overflow-x-auto",
         role: "region",
         tabIndex: 0,
       }}
@@ -84,7 +98,11 @@ export function articleHeading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
     ...props
   }: ComponentPropsWithoutRef<"h2">) {
     return (
-      <Tag {...props} id={id}>
+      <Tag
+        {...props}
+        className={`font-semibold ${Tag === "h2" ? "text-xl" : ""} ${props.className ?? ""}`}
+        id={id}
+      >
         {children}
         {id && (
           <a

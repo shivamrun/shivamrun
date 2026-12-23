@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ArticleBody } from "@/components/mdx/mdx-content";
+import { JsonLd } from "@/components/shared/json-ld";
+import { buttonVariants } from "@/components/ui/button";
 import {
   AdjacentArticles,
   ArticleContents,
-} from "@/components/article-navigation";
-import { AskAboutArticle } from "@/components/ask-about-article";
-import { JsonLd } from "@/components/json-ld";
-import { PostDetails } from "@/components/post-list";
-import { buttonVariants } from "@/components/ui/button";
+} from "@/components/writing/article-navigation";
+import { AskAboutArticle } from "@/components/writing/ask-about-article";
+import { PostDetails } from "@/components/writing/post-list";
 import { pageMetadata, previewImageUrl } from "@/lib/page-metadata";
 import { getPublishedPosts, postHref } from "@/lib/posts";
 import { site, siteUrl } from "@/lib/site";
@@ -48,7 +50,24 @@ export async function generateMetadata(
   };
 }
 
-export default async function PostPage(props: PostPageProps) {
+export default function PostPage(props: PostPageProps) {
+  return (
+    <article className="max-w-[65ch]">
+      <Link
+        className={buttonVariants({ className: "mb-3", variant: "link" })}
+        href="/writing"
+      >
+        <ArrowLeft aria-hidden="true" data-icon="inline-start" /> Back to
+        Writing
+      </Link>
+      <Suspense fallback={<p role="status">Loading article…</p>}>
+        <PostContent {...props} />
+      </Suspense>
+    </article>
+  );
+}
+
+async function PostContent(props: PostPageProps) {
   const post = await requirePost(props);
   const { Content } = post;
   const url = siteUrl(postHref(post.slug));
@@ -56,7 +75,7 @@ export default async function PostPage(props: PostPageProps) {
   const index = posts.indexOf(post);
 
   return (
-    <article className="article-page writing-article">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -75,29 +94,28 @@ export default async function PostPage(props: PostPageProps) {
           keywords: post.tags.length ? post.tags : undefined,
         }}
       />
-      <Link
-        className={buttonVariants({ className: "mb-5 px-0", variant: "link" })}
-        href="/writing"
-      >
-        <ArrowLeft aria-hidden="true" data-icon="inline-start" /> Back to
-        Writing
-      </Link>
-      <header className="page-intro article-intro">
-        <h1>{post.title}</h1>
-        <p>{post.summary}</p>
+      <header>
+        <h1 className="text-2xl font-semibold wrap-anywhere">{post.title}</h1>
+        <p className="mt-2">{post.summary}</p>
       </header>
-      <PostDetails post={post} showAuthor />
+      <PostDetails className="mt-4" post={post} showAuthor />
       {post.cover && (
-        <div className="article-cover">
-          <Image alt={post.cover.alt} fill src={post.cover.src} unoptimized />
+        <div className="relative mt-4 aspect-video">
+          <Image
+            alt={post.cover.alt}
+            className="object-contain"
+            fill
+            src={post.cover.src}
+            unoptimized
+          />
         </div>
       )}
       <ArticleContents post={post} />
-      <div className="article-body">
+      <ArticleBody>
         <Content />
-      </div>
+      </ArticleBody>
       <AskAboutArticle author={post.author} title={post.title} url={url} />
       <AdjacentArticles newer={posts[index - 1]} older={posts[index + 1]} />
-    </article>
+    </>
   );
 }
