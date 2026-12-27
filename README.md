@@ -22,13 +22,13 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Projects
 
-Create a write-up in `src/content/projects/<slug>.mdx` with YAML frontmatter containing `name`, `description`, and `section` (`selected` or `open-source`). The lowercase, hyphenated filename sets the URL under `/projects/`. Use `featured: true` to make a selected project eligible for Home. Lower `order` values display first, followed by projects without an order. Projects with the same order sort by slug. See `better-auth-referral.mdx` for links, artwork, and other optional fields. For `artwork.src`, use a root-relative path like `/icons/project.png` or an absolute HTTP or HTTPS URL.
+Create a write-up in `src/content/projects/<slug>.mdx` with YAML frontmatter containing `name`, `description`, and `section` (`selected` or `open-source`). The lowercase, hyphenated filename sets the URL under `/project/`. Use `featured: true` to make a selected project eligible for Home. Lower `order` values display first, followed by projects without an order. Projects with the same order sort by slug. See `better-auth-referral.mdx` for links, artwork, and other optional fields. For `artwork.src`, use a root-relative path like `/icons/project.png` or an absolute HTTP or HTTPS URL.
 
 To redirect an old URL to the case study, add a `redirects` entry with a `source` path. You can also set its `destination` to an absolute HTTP or HTTPS URL. The first matching rule wins. Next checks projects by `order` and then slug, and checks each file's rules in the sequence they appear. Restart the dev server after editing redirects.
 
 ## Writing
 
-Add a trusted `.mdx` file to `src/content/posts/`. Use a lowercase, hyphenated filename to set its URL under `/posts/`. Include `title`, `summary`, and `date` (`YYYY-MM-DD`) in the YAML frontmatter when publishing. Optional fields are `author`, `tags` (a list), and `coverImage` with `coverAlt`. Set `socialImage` to a path in `public/`, such as `/article-preview.png`, or an absolute HTTPS image URL to override the site preview. Set `draft: true` to keep the article off the published site, RSS feed, and sitemap. Drafts can omit publication fields and still need valid MDX and YAML. See `hello-world.mdx` for a working example.
+Add a trusted `.mdx` file to `src/content/posts/`. Use a lowercase, hyphenated filename to set its URL under `/blog/`. Include `title`, `summary`, and `date` (`YYYY-MM-DD`) in the YAML frontmatter when publishing. Optional fields are `author`, `tags` (a list), and `coverImage` with `coverAlt`. Set `socialImage` to a path in `public/`, such as `/article-preview.png`, or an absolute HTTPS image URL to override the site preview. Set `draft: true` to keep the article off the published site, RSS feed, and sitemap. Drafts can omit publication fields and still need valid MDX and YAML. See `hello-world.mdx` for a working example.
 
 If an added or renamed MDX file is missing from the local preview, restart `pnpm dev` so the development server reloads the content directory.
 

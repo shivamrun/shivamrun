@@ -85,5 +85,5 @@ export function getPublishedPosts(): readonly Post[] {
 }
 
 export function postHref(slug: string) {
-  return `/posts/${slug}`;
+  return `/blog/${slug}`;
 }

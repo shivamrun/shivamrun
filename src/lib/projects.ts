@@ -54,5 +54,5 @@ export function compareProjectOrder(
 }
 
 export function projectHref(slug: string) {
-  return `/projects/${encodeURIComponent(slug)}`;
+  return `/project/${encodeURIComponent(slug)}`;
 }

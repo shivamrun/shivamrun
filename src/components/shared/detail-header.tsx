@@ -3,7 +3,6 @@ import {
   ProjectLinks,
 } from "@/components/projects/project-details";
 import { AskAi } from "@/components/shared/ask-ai";
-import { PostDetails } from "@/components/writing/post-list";
 import { formatDate } from "@/lib/format-date";
 import { type Post, postHref } from "@/lib/posts";
 import { type Project, projectHref } from "@/lib/projects";
@@ -26,20 +25,21 @@ export function DetailHeader({
     <header className="mb-8">
       {/* Metadata */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        {isPost ? (
-          <PostDetails post={frontmatter} showAuthor />
-        ) : (
-          <div className="text-sm text-muted-foreground">
-            {frontmatter.date && (
-              <time dateTime={frontmatter.date}>
-                {formatDate(frontmatter.date)}
-              </time>
-            )}
-          </div>
+        {frontmatter.date && (
+          <time
+            className="text-sm text-muted-foreground"
+            dateTime={frontmatter.date}
+          >
+            {formatDate(frontmatter.date)}
+          </time>
         )}
 
         <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          {!isPost && (
+          {isPost ? (
+            <span className="text-sm text-muted-foreground">
+              {frontmatter.readingMinutes} min read
+            </span>
+          ) : (
             <ProjectLinks
               className="justify-end"
               project={frontmatter}

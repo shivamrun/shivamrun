@@ -4,7 +4,7 @@ import { getPublishedPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  path: "/writing",
+  path: "/blogs",
   title: "Writing",
   description: `Articles and notes by ${site.ownerName}.`,
 });

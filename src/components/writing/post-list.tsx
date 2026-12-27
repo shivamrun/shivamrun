@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
@@ -11,37 +10,6 @@ import { ItemGroup } from "@/components/ui/item";
 import { formatDate } from "@/lib/format-date";
 import { type Post, postHref } from "@/lib/posts";
 import { site } from "@/lib/site";
-
-export function PostDetails({
-  post,
-  showAuthor = false,
-  className = "mt-1",
-}: {
-  post: Pick<Post, "author" | "date" | "readingMinutes" | "tags">;
-  showAuthor?: boolean;
-  className?: string;
-}) {
-  return (
-    <div className={`${className} text-sm`}>
-      <p>
-        {showAuthor && <>{post.author} · </>}
-        <time dateTime={post.date}>{formatDate(post.date)}</time> ·{" "}
-        {post.readingMinutes} min read
-      </p>
-      {post.tags.length > 0 && (
-        <ul aria-label="Tags" className="mt-1 flex flex-wrap gap-1">
-          {post.tags.map((tag) => (
-            <li key={tag}>
-              <Badge className="h-auto whitespace-normal" variant="secondary">
-                {tag}
-              </Badge>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 export function PostList({
   posts,

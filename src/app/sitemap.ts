@@ -6,7 +6,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/projects", "/writing"].map((path) => ({ url: siteUrl(path) })),
+    ...["/", "/projects", "/blogs"].map((path) => ({ url: siteUrl(path) })),
     ...projectsWithCaseStudies.map(({ slug }) => ({
       url: siteUrl(projectHref(slug)),
     })),

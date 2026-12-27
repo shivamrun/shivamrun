@@ -44,13 +44,23 @@ const nextConfig: NextConfig = {
       }),
     );
 
-    return projects.sort(compareProjectOrder).flatMap((project) =>
-      (project.redirects ?? []).map(({ source, destination }) => ({
-        source,
-        destination: destination ?? projectHref(project.slug),
-        permanent: true,
-      })),
-    );
+    const projectRedirects = projects
+      .sort(compareProjectOrder)
+      .flatMap((project) =>
+        (project.redirects ?? []).map(({ source, destination }) => ({
+          source,
+          destination: destination ?? projectHref(project.slug),
+          permanent: true,
+        })),
+      );
+
+    return [
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/writing", destination: "/blogs", permanent: true },
+      { source: "/posts/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/project", destination: "/projects", permanent: true },
+      ...projectRedirects,
+    ];
   },
   turbopack: {
     rules: {

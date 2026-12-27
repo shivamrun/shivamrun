@@ -46,7 +46,7 @@ export function HomeNav() {
         <Link href="/projects" className={navLinkClass}>
           Projects
         </Link>
-        <Link href="/writing" className={navLinkClass}>
+        <Link href="/blogs" className={navLinkClass}>
           Writing
         </Link>
         {site.profiles.map(({ href, label }) => (

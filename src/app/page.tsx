@@ -33,7 +33,7 @@ export default function Home() {
       <section id="recent-writing">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 className="text-[15px] font-medium">Recent writing</h2>
-          <HomeSectionLink href="/writing">All writing</HomeSectionLink>
+          <HomeSectionLink href="/blogs">All writing</HomeSectionLink>
         </div>
         <div className="mt-3">
           <PostList posts={recentPosts} titleAs="h3" />
