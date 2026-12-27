@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HomeSectionLink } from "@/components/home/home-section-link";
 import {
@@ -6,6 +5,7 @@ import {
   ProjectDetails,
   ProjectLinks,
 } from "@/components/projects/project-details";
+import { PortfolioIcon } from "@/components/shared/portfolio-icon";
 import { ItemGroup } from "@/components/ui/item";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { type Project, projectHref } from "@/lib/projects";
@@ -23,13 +23,10 @@ function ProjectItem({
   return (
     <li className="flex items-start gap-4 py-3">
       {artwork && !cover && (
-        <Image
-          alt={artwork.kind === "image" ? artwork.alt : ""}
-          height={80}
+        <PortfolioIcon
+          alt={artwork.kind === "image" ? artwork.alt : undefined}
           src={artwork.src}
           unoptimized
-          width={80}
-          className="shrink-0 rounded-lg"
         />
       )}
 

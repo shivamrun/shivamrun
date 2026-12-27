@@ -1,27 +1,32 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { PortfolioIcon } from "@/components/shared/portfolio-icon";
+import { cn } from "@/lib/utils";
 
 export function ProjectNavIcon({
-  children,
+  avatarSrc,
   icons,
 }: {
-  children: ReactNode;
+  avatarSrc: string;
   icons: Record<string, string>;
 }) {
-  const icon = icons[usePathname()];
-  if (!icon) return children;
+  const activeSrc = icons[usePathname()] ?? avatarSrc;
+  const sources = new Set([avatarSrc, ...Object.values(icons)]);
 
   return (
-    <Image
-      alt=""
-      className="size-20 rounded-lg object-contain"
-      height={80}
-      src={icon}
-      unoptimized
-      width={80}
-    />
+    <span className="grid">
+      {Array.from(sources, (src) => (
+        <span
+          className={cn(
+            "col-start-1 row-start-1 motion-safe:transition-opacity motion-safe:duration-200",
+            src === activeSrc ? "opacity-100" : "opacity-0",
+          )}
+          key={src}
+        >
+          <PortfolioIcon src={src} unoptimized={src !== avatarSrc} />
+        </span>
+      ))}
+    </span>
   );
 }

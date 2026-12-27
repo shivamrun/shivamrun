@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { PortfolioIcon } from "@/components/shared/portfolio-icon";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { projectHref } from "@/lib/projects";
 import { site } from "@/lib/site";
@@ -17,15 +17,7 @@ const projectIcons = Object.fromEntries(
 );
 
 export function HomeNav() {
-  const siteIcon = (
-    <Image
-      alt=""
-      className="rounded-lg"
-      height={80}
-      src={site.icon}
-      width={80}
-    />
-  );
+  const siteIcon = <PortfolioIcon src={site.icon} />;
 
   return (
     <nav
@@ -38,7 +30,7 @@ export function HomeNav() {
         href="/"
       >
         <Suspense fallback={siteIcon}>
-          <ProjectNavIcon icons={projectIcons}>{siteIcon}</ProjectNavIcon>
+          <ProjectNavIcon avatarSrc={site.icon} icons={projectIcons} />
         </Suspense>
       </Link>
 

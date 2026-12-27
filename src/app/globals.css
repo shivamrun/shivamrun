@@ -111,6 +111,7 @@
   }
   html {
     @apply font-sans;
+    scrollbar-gutter: stable;
   }
   :is(
     a[href],
