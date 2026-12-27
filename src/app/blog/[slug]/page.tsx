@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArticleBody } from "@/components/mdx/mdx-content";
 import { DetailHeader } from "@/components/shared/detail-header";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -12,9 +11,11 @@ import { site, siteUrl } from "@/lib/site";
 
 type PostPageProps = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const posts = getPublishedPosts();
-  // Cache Components needs a sample even when there are no published posts.
+  // Static export requires a parameter even when every post is a draft.
   return posts.length
     ? posts.map(({ slug }) => ({ slug }))
     : [{ slug: "_empty" }];
@@ -43,22 +44,12 @@ export async function generateMetadata(
   };
 }
 
-export default function PostPage(props: PostPageProps) {
-  return (
-    <article>
-      <Suspense fallback={<p role="status">Loading article…</p>}>
-        <PostContent {...props} />
-      </Suspense>
-    </article>
-  );
-}
-
-async function PostContent(props: PostPageProps) {
+export default async function PostPage(props: PostPageProps) {
   const post = await requirePost(props);
   const { Content, ...frontmatter } = post;
   const url = siteUrl(postHref(post.slug));
   return (
-    <>
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -93,6 +84,6 @@ async function PostContent(props: PostPageProps) {
         <Content />
       </ArticleBody>
       <RecentWriting className="mt-8" excludeSlug={post.slug} />
-    </>
+    </article>
   );
 }

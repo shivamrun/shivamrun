@@ -14,7 +14,7 @@ export function ArticleImage({
       {...props}
       alt={alt}
       className={cn(
-        "inline-block h-auto max-w-full rounded-lg border border-border/70 bg-muted/50 p-1.5 align-middle",
+        "inline-block h-auto max-w-full rounded-lg border border-border/70 bg-muted/50 p-0.5 sm:p-1.5 align-middle",
         className,
       )}
       data-slot="article-image"

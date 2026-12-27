@@ -26,7 +26,7 @@ export function InlineLogoLink({
 }) {
   return (
     <a
-      className="ml-0.5 inline-block rounded-sm px-1 text-foreground hover:text-link"
+      className="ml-0.5 inline-block rounded-sm px-1 text-foreground"
       href={href}
       style={
         themeColor

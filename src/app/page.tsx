@@ -5,7 +5,10 @@ import { RecentWriting } from "@/components/writing/recent-writing";
 import { pageMetadata } from "@/lib/page-metadata";
 import { site, siteUrl } from "@/lib/site";
 
-export const metadata = pageMetadata({ path: "/" });
+export const metadata = pageMetadata({
+  path: "/",
+  description: `${site.name} builds TypeScript and open-source developer tools, including Better Auth Referral and Upload SDK, and writes about what he learns.`,
+});
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -18,6 +21,7 @@ const personJsonLd = {
     : undefined,
 };
 
+// TODO: Configure SITE_CONTACT_EMAIL when the portfolio email address is ready.
 export default function Home() {
   return (
     <div className="space-y-8">
@@ -26,7 +30,7 @@ export default function Home() {
       <div id="selected-work">
         <ProjectShowcase variant="home" />
       </div>
-      <RecentWriting />
+      <RecentWriting limit={3} />
     </div>
   );
 }

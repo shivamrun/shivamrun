@@ -1,6 +1,8 @@
 import { getPublishedPosts, postHref } from "@/lib/posts";
 import { rssPath, site, siteUrl } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const xmlEntities: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",

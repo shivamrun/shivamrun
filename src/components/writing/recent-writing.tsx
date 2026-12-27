@@ -5,13 +5,15 @@ import { getPublishedPosts } from "@/lib/posts";
 export function RecentWriting({
   className,
   excludeSlug,
+  limit = 4,
 }: {
   className?: string;
   excludeSlug?: string;
+  limit?: number;
 }) {
   const posts = getPublishedPosts()
     .filter(({ slug }) => slug !== excludeSlug)
-    .slice(0, 4);
+    .slice(0, limit);
 
   if (excludeSlug && posts.length === 0) return null;
 

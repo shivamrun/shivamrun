@@ -130,7 +130,7 @@ export function ProjectShowcase({
   return (
     <div className={onHome ? undefined : "mt-4"}>
       <ProjectSection
-        entries={onHome ? selected.slice(0, 2) : selected}
+        entries={onHome ? selected.slice(0, 3) : selected}
         showAllLink={onHome}
         title={onHome ? "Selected works" : undefined}
       />

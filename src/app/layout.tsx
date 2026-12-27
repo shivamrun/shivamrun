@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className={`${container} pb-3 sm:pb-4`} id="bottom">
           <div className="flex flex-wrap items-center justify-between gap-x-1 text-xs text-muted-foreground sm:gap-x-5 sm:gap-y-1 sm:rounded-xl sm:bg-muted/60 sm:px-4 sm:py-2.5 sm:text-sm">
-            <p className="w-full text-inherit sm:me-auto sm:w-auto">
+            <p className="hidden text-inherit sm:me-auto sm:block sm:w-auto">
               © {copyrightYear} {site.name}
             </p>
             <ContactLinks includeRss />

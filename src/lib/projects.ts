@@ -37,11 +37,6 @@ export const projectFrontmatter = z.strictObject({
       source: nonEmptyText,
     })
     .optional(),
-  redirects: z
-    .array(
-      z.strictObject({ source: sitePath, destination: httpUrl.optional() }),
-    )
-    .optional(),
 });
 
 export type Project = z.infer<typeof projectFrontmatter> & { slug: string };

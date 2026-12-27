@@ -108,7 +108,7 @@
 }
 
 @utility link-underline {
-  @apply text-foreground underline decoration-dotted decoration-link/40 underline-offset-4 transition-colors duration-75 hover:text-link hover:decoration-solid hover:decoration-link motion-reduce:transition-none;
+  @apply text-foreground underline decoration-dotted decoration-link/40 underline-offset-4 transition-colors duration-75 hover:decoration-solid hover:decoration-link motion-reduce:transition-none;
 }
 
 @layer base {
@@ -141,5 +141,17 @@
   }
   :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
     font-family: var(--font-rethink-sans), sans-serif;
+  }
+}
+
+@media (hover: hover) {
+  a[href]:hover,
+  [data-slot="heading-link"]:hover + span {
+    color: #fff;
+  }
+
+  a[href]:hover code,
+  [data-slot="heading-link"]:hover + span code {
+    color: inherit;
   }
 }

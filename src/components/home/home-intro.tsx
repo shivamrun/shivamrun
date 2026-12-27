@@ -46,7 +46,7 @@ export function HomeIntro() {
             receiving acknowledgements from Microsoft and NCIIPC. My first
             open-source contribution was a security fix in{" "}
             <InlineLogoLink
-              href="https://payloadcms.com"
+              href="https://github.com/payloadcms/website/pull/243"
               logo="/icons/payloadcms.com.webp"
               themeColor="#808080"
             >

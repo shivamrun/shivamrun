@@ -66,7 +66,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
         data-slot="article-code"
         className={cn(
           "m-0 max-w-full overflow-x-auto overscroll-x-contain whitespace-pre",
-          "p-3 font-mono text-[13px] leading-[1.7] sm:p-4",
+          "p-3 font-mono text-[13px] leading-[1.5] sm:p-4",
           "bg-transparent",
           "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
           "[&>code]:block [&>code]:min-w-max",

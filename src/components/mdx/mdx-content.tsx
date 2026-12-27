@@ -132,6 +132,7 @@ export function articleHeading(Tag: keyof typeof articleHeadingSizes) {
         {id && (
           <a
             className="absolute inset-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            data-slot="heading-link"
             href={`#${encodeURIComponent(id)}`}
           >
             <span className="sr-only">Link to this heading</span>

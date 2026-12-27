@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArticleBody } from "@/components/mdx/mdx-content";
 import { ProjectCover } from "@/components/projects/project-details";
 import { MoreProjects } from "@/components/projects/project-showcase";
@@ -11,8 +10,10 @@ import { projectHref } from "@/lib/projects";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  // Cache Components needs a sample even when no projects are configured.
+  // Static export requires a parameter even when there are no case studies.
   return projectsWithCaseStudies.length
     ? projectsWithCaseStudies.map(({ slug }) => ({ slug }))
     : [{ slug: "_empty" }];
@@ -36,28 +37,18 @@ export async function generateMetadata(
   });
 }
 
-export default function ProjectPage(props: ProjectPageProps) {
-  return (
-    <article>
-      <Suspense fallback={<p role="status">Loading project…</p>}>
-        <ProjectContent {...props} />
-      </Suspense>
-    </article>
-  );
-}
-
-async function ProjectContent(props: ProjectPageProps) {
+export default async function ProjectPage(props: ProjectPageProps) {
   const project = await requireProject(props);
   const { Content, ...frontmatter } = project;
 
   return (
-    <>
+    <article>
       <DetailHeader frontmatter={frontmatter} />
       <ProjectCover project={project} />
       <ArticleBody>
         <Content />
       </ArticleBody>
       <MoreProjects excludeSlug={project.slug} />
-    </>
+    </article>
   );
 }
