@@ -1,11 +1,9 @@
 import { ArrowUp } from "lucide-react";
 import type { Metadata } from "next";
 import { Geist, Rethink_Sans } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
+import { HomeNav } from "@/components/home/home-nav";
 import { ContactLinks } from "@/components/layout/contact-links";
-import { SiteNav } from "@/components/layout/site-nav";
-import { ThemeSelect } from "@/components/layout/theme-select";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 
@@ -47,14 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <header
-          className={`${container} flex flex-wrap items-center gap-3 py-4 [body:has(#home-page)_&]:hidden`}
-        >
-          <Link className="me-auto font-semibold" href="/">
-            {site.name}
-          </Link>
-          <SiteNav />
-          <ThemeSelect />
+        <header className={`${container} py-4`}>
+          <HomeNav />
         </header>
         <main
           className={`${container} flex-1 py-6`}

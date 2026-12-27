@@ -1,5 +1,4 @@
 import { HomeIntro } from "@/components/home/home-intro";
-import { HomeNav } from "@/components/home/home-nav";
 import { HomeSectionLink } from "@/components/home/home-section-link";
 import { ProjectShowcase } from "@/components/projects/project-showcase";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -25,9 +24,8 @@ export default function Home() {
   const recentPosts = getPublishedPosts().slice(0, 4);
 
   return (
-    <div className="space-y-8" id="home-page">
+    <div className="space-y-8">
       <JsonLd data={personJsonLd} />
-      <HomeNav />
       <HomeIntro />
       <div id="selected-work">
         <ProjectShowcase variant="home" />
@@ -38,7 +36,7 @@ export default function Home() {
           <HomeSectionLink href="/writing">All writing</HomeSectionLink>
         </div>
         <div className="mt-3">
-          <PostList posts={recentPosts} variant="home" />
+          <PostList posts={recentPosts} titleAs="h3" />
         </div>
       </section>
     </div>

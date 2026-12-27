@@ -13,7 +13,9 @@ export default function ProjectsPage() {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-semibold wrap-anywhere">Projects</h1>
+        <h1 className="text-2xl font-semibold wrap-anywhere">
+          Things I’ve built
+        </h1>
         {projects.length === 0 && <p className="mt-2">No projects yet.</p>}
       </div>
       <ProjectShowcase />

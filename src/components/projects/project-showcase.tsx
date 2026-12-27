@@ -10,7 +10,13 @@ import { ItemGroup } from "@/components/ui/item";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { type Project, projectHref } from "@/lib/projects";
 
-function ProjectItem({ project }: { project: Project }) {
+function ProjectItem({
+  project,
+  titleAs: Title,
+}: {
+  project: Project;
+  titleAs: "h2" | "h3";
+}) {
   const { artwork } = project;
   const cover = project.featured && artwork?.kind === "image" ? artwork : null;
 
@@ -29,11 +35,11 @@ function ProjectItem({ project }: { project: Project }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-5">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="font-medium text-base">
+          <Title className="font-medium text-base">
             <Link href={projectHref(project.slug)} className="hover:underline">
               {project.name}
             </Link>
-          </h3>
+          </Title>
           <p className="text-muted-foreground">{project.description}</p>
 
           <div className="">
@@ -56,7 +62,7 @@ function ProjectSection({
   entries,
   onHome = false,
 }: {
-  title: string;
+  title?: string;
   entries: readonly Project[];
   onHome?: boolean;
 }) {
@@ -64,16 +70,22 @@ function ProjectSection({
 
   return (
     <section className="[&+section]:mt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-[15px] font-medium">{title}</h2>
-        {onHome && (
-          <HomeSectionLink href="/projects">All projects</HomeSectionLink>
-        )}
-      </div>
+      {title && (
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 className="text-[15px] font-medium">{title}</h2>
+          {onHome && (
+            <HomeSectionLink href="/projects">All projects</HomeSectionLink>
+          )}
+        </div>
+      )}
       {entries.length > 0 && (
         <ItemGroup className={onHome ? "mt-3 gap-0" : undefined}>
           {entries.map((project) => (
-            <ProjectItem key={project.slug} project={project} />
+            <ProjectItem
+              key={project.slug}
+              project={project}
+              titleAs={title ? "h3" : "h2"}
+            />
           ))}
         </ItemGroup>
       )}
@@ -103,7 +115,7 @@ export function ProjectShowcase({
       <ProjectSection
         entries={onHome ? selected.slice(0, 2) : selected}
         onHome={onHome}
-        title={onHome ? "Selected works" : "Selected Projects"}
+        title={onHome ? "Selected works" : undefined}
       />
       {!onHome && <ProjectSection entries={openSource} title="Open Source" />}
     </div>
