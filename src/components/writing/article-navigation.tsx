@@ -1,12 +1,11 @@
 import { ChevronDown } from "lucide-react";
-import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { type Post, postHref } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
 
 const headingIndents = [
   "ps-0",
@@ -53,35 +52,5 @@ export function ArticleContents({ post }: { post: Post }) {
         </nav>
       </CollapsibleContent>
     </Collapsible>
-  );
-}
-
-export function AdjacentArticles({
-  older,
-  newer,
-}: {
-  older?: Post;
-  newer?: Post;
-}) {
-  if (!older && !newer) return null;
-
-  return (
-    <nav
-      aria-label="Adjacent articles"
-      className="mt-4 flex flex-wrap justify-between gap-3 [&>a]:underline [&_span]:block"
-    >
-      {older && (
-        <Link href={postHref(older.slug)} rel="prev">
-          <span>Previous</span>
-          {older.title}
-        </Link>
-      )}
-      {newer && (
-        <Link href={postHref(newer.slug)} rel="next">
-          <span>Next</span>
-          {newer.title}
-        </Link>
-      )}
-    </nav>
   );
 }

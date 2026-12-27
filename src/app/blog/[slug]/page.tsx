@@ -5,10 +5,7 @@ import { Suspense } from "react";
 import { ArticleBody } from "@/components/mdx/mdx-content";
 import { DetailHeader } from "@/components/shared/detail-header";
 import { JsonLd } from "@/components/shared/json-ld";
-import {
-  AdjacentArticles,
-  ArticleContents,
-} from "@/components/writing/article-navigation";
+import { RecentWriting } from "@/components/writing/recent-writing";
 import { pageMetadata, previewImageUrl } from "@/lib/page-metadata";
 import { getPublishedPosts, postHref } from "@/lib/posts";
 import { site, siteUrl } from "@/lib/site";
@@ -60,9 +57,6 @@ async function PostContent(props: PostPageProps) {
   const post = await requirePost(props);
   const { Content, ...frontmatter } = post;
   const url = siteUrl(postHref(post.slug));
-  const posts = getPublishedPosts();
-  const index = posts.indexOf(post);
-
   return (
     <>
       <JsonLd
@@ -95,11 +89,10 @@ async function PostContent(props: PostPageProps) {
           />
         </div>
       )}
-      <ArticleContents post={post} />
       <ArticleBody>
         <Content />
       </ArticleBody>
-      <AdjacentArticles newer={posts[index - 1]} older={posts[index + 1]} />
+      <RecentWriting className="mt-8" excludeSlug={post.slug} />
     </>
   );
 }

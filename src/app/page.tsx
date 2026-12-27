@@ -1,10 +1,8 @@
 import { HomeIntro } from "@/components/home/home-intro";
-import { HomeSectionLink } from "@/components/home/home-section-link";
 import { ProjectShowcase } from "@/components/projects/project-showcase";
 import { JsonLd } from "@/components/shared/json-ld";
-import { PostList } from "@/components/writing/post-list";
+import { RecentWriting } from "@/components/writing/recent-writing";
 import { pageMetadata } from "@/lib/page-metadata";
-import { getPublishedPosts } from "@/lib/posts";
 import { site, siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({ path: "/" });
@@ -21,8 +19,6 @@ const personJsonLd = {
 };
 
 export default function Home() {
-  const recentPosts = getPublishedPosts().slice(0, 4);
-
   return (
     <div className="space-y-8">
       <JsonLd data={personJsonLd} />
@@ -30,15 +26,7 @@ export default function Home() {
       <div id="selected-work">
         <ProjectShowcase variant="home" />
       </div>
-      <section id="recent-writing">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 className="text-[15px] font-medium">Recent writing</h2>
-          <HomeSectionLink href="/blogs">All writing</HomeSectionLink>
-        </div>
-        <div className="mt-3">
-          <PostList posts={recentPosts} titleAs="h3" />
-        </div>
-      </section>
+      <RecentWriting />
     </div>
   );
 }

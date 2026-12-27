@@ -1,9 +1,7 @@
-import { Link2 } from "lucide-react";
 import Image from "next/image";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ExternalLinkArrow } from "@/components/shared/external-link-arrow";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table as UITable } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -12,9 +10,12 @@ export function ArticleBody({ children }: { children: ReactNode }) {
   return (
     <div
       className={[
-        "mt-4 space-y-3 wrap-anywhere",
-        "[&_:is(p,li)]:text-muted-foreground",
-        "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5",
+        "mt-6 wrap-anywhere [&>*+*]:mt-4",
+        "[&>*+:is(h1,h2,h3,h4,h5,h6)]:mt-8 [&>:is(h1,h2,h3,h4,h5,h6)+:not(h1,h2,h3,h4,h5,h6)]:mt-2.5",
+        "[&_p]:text-base/[1.65] [&_p]:text-foreground/80",
+        "[&_:is(p:has(code),li:has(>code))]:leading-[1.9]",
+        "[&_li]:text-muted-foreground",
+        "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5 [&_:is(ol,ul)>li+li]:mt-1.5",
         "[&_blockquote]:ps-4",
         "[&_code:not(pre_*)]:rounded-sm [&_code:not(pre_*)]:bg-muted [&_code:not(pre_*)]:px-1 [&_code:not(pre_*)]:py-0.5 [&_code:not(pre_*)]:text-[0.875em] [&_code:not(pre_*)]:text-foreground",
       ].join(" ")}
@@ -129,24 +130,23 @@ export function articleHeading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
     return (
       <Tag
         {...props}
-        className={`font-semibold ${Tag === "h2" ? "text-xl" : ""} ${props.className ?? ""}`}
+        className={cn(
+          "font-semibold",
+          Tag === "h2" && "text-xl",
+          id && "relative",
+          props.className,
+        )}
         id={id}
       >
-        {children}
         {id && (
           <a
-            aria-label="Link to this heading"
-            className={buttonVariants({
-              className: "ml-1 align-middle",
-              size: "icon-xs",
-              variant: "ghost",
-            })}
-            data-slot="button"
+            className="absolute inset-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={`#${encodeURIComponent(id)}`}
           >
-            <Link2 aria-hidden="true" />
+            <span className="sr-only">Link to this heading</span>
           </a>
         )}
+        {id ? <span className="[&_a]:relative">{children}</span> : children}
       </Tag>
     );
   };

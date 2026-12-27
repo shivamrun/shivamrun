@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const copyrightYear = new Date().getUTCFullYear();
-const container = "mx-auto w-full max-w-3xl px-4";
+const container = "mx-auto w-full max-w-4xl px-4";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
