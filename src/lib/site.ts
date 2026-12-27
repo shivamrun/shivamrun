@@ -18,14 +18,17 @@ type SiteConfig = {
 export const rssPath = "/rss.xml";
 
 export const site: SiteConfig = {
-  name: "Shivam",
+  name: "Shivam Gupta",
   ownerName: "Shivam",
   bio: "I build for the web and write about what I learn along the way.",
   url: getSiteOrigin(),
   email: process.env.SITE_CONTACT_EMAIL?.trim() || undefined,
-  profiles: [],
+  profiles: [
+    { label: "Twitter", href: "https://x.com/shivamrun" },
+    { label: "GitHub", href: "https://github.com/shivamrun" },
+  ],
   rss: rssPath,
-  icon: "/site-icon.png",
+  icon: "/avatar.png",
   previewImage: {
     src: "/social-preview.png",
     alt: "The portfolio monogram on a light background",

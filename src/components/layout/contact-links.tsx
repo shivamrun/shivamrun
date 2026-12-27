@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
@@ -11,18 +10,23 @@ export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
   if (links.length === 0) return null;
 
   return (
-    <ul className="flex flex-wrap items-center gap-2">
+    <ul
+      aria-label="Contact and subscription links"
+      className="flex flex-wrap items-center gap-x-2 gap-y-1"
+    >
       {links.map(({ label, href }) => (
         <li key={href}>
           <a
-            className={buttonVariants({
-              size: "sm",
-              variant: "link",
-            })}
+            className="group inline-flex min-h-8 items-center gap-1 rounded-md bg-background px-2 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             href={href}
           >
             {label}
-            <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
+            {/^https?:\/\//i.test(href) && (
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              />
+            )}
           </a>
         </li>
       ))}

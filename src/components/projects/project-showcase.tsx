@@ -1,83 +1,82 @@
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { HomeSectionHeading } from "@/components/home/home-section-heading";
+import { HomeSectionLink } from "@/components/home/home-section-link";
 import {
   ProjectCover,
   ProjectDetails,
+  ProjectLinks,
 } from "@/components/projects/project-details";
-import { buttonVariants } from "@/components/ui/button";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-} from "@/components/ui/item";
+import { ItemGroup } from "@/components/ui/item";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { type Project, projectHref } from "@/lib/projects";
 
-function ProjectRow({ project }: { project: Project }) {
+function ProjectItem({ project }: { project: Project }) {
   const { artwork } = project;
   const cover = project.featured && artwork?.kind === "image" ? artwork : null;
 
   return (
-    <Item className="items-start" render={<li />}>
+    <li className="flex items-start gap-4 py-3">
       {artwork && !cover && (
-        <ItemMedia variant="image">
-          <Image
-            alt={artwork.kind === "image" ? artwork.alt : ""}
-            height={48}
-            src={artwork.src}
-            unoptimized
-            width={48}
-          />
-        </ItemMedia>
+        <Image
+          alt={artwork.kind === "image" ? artwork.alt : ""}
+          height={80}
+          src={artwork.src}
+          unoptimized
+          width={80}
+          className="shrink-0 rounded-lg"
+        />
       )}
-      <ItemContent className="min-w-0 gap-0">
-        <h3>
-          <Link
-            className="font-medium underline"
-            href={projectHref(project.slug)}
-          >
-            {project.name}
-          </Link>
-        </h3>
-        <ItemDescription className="line-clamp-none">
-          {project.description}
-        </ItemDescription>
-        <ProjectDetails project={project} />
-        {cover && <ProjectCover project={project} />}
-      </ItemContent>
-    </Item>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h3 className="font-medium text-base">
+            <Link href={projectHref(project.slug)} className="hover:underline">
+              {project.name}
+            </Link>
+          </h3>
+          <p className="text-muted-foreground">{project.description}</p>
+
+          <div className="">
+            <ProjectDetails project={project} />
+          </div>
+
+          {cover && <ProjectCover project={project} />}
+        </div>
+        <ProjectLinks
+          className="sm:max-w-[40%] sm:justify-end sm:text-end"
+          project={project}
+        />
+      </div>
+    </li>
   );
 }
 
 function ProjectSection({
   title,
   entries,
-  showArchiveLink = false,
+  onHome = false,
 }: {
   title: string;
   entries: readonly Project[];
-  showArchiveLink?: boolean;
+  onHome?: boolean;
 }) {
-  if (entries.length === 0) return null;
+  if (entries.length === 0 && !onHome) return null;
 
   return (
     <section className="[&+section]:mt-4">
-      {showArchiveLink ? (
-        <HomeSectionHeading href="/projects" title={title}>
-          All projects
-        </HomeSectionHeading>
-      ) : (
-        <h2 className="mb-3 text-xl font-semibold">{title}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 className="text-[15px] font-medium">{title}</h2>
+        {onHome && (
+          <HomeSectionLink href="/projects">All projects</HomeSectionLink>
+        )}
+      </div>
+      {entries.length > 0 && (
+        <ItemGroup className={onHome ? "mt-3 gap-0" : undefined}>
+          {entries.map((project) => (
+            <ProjectItem key={project.slug} project={project} />
+          ))}
+        </ItemGroup>
       )}
-      <ItemGroup>
-        {entries.map((project) => (
-          <ProjectRow key={project.slug} project={project} />
-        ))}
-      </ItemGroup>
     </section>
   );
 }
@@ -102,22 +101,11 @@ export function ProjectShowcase({
   return (
     <div className={onHome ? undefined : "mt-4"}>
       <ProjectSection
-        entries={selected}
-        showArchiveLink={onHome}
+        entries={onHome ? selected.slice(0, 2) : selected}
+        onHome={onHome}
         title={onHome ? "Selected works" : "Selected Projects"}
       />
-      <ProjectSection entries={openSource} title="Open Source" />
-      {onHome && selected.length === 0 && (
-        <Link
-          className={buttonVariants({
-            className: "mt-2",
-            variant: "link",
-          })}
-          href="/projects"
-        >
-          All projects <ArrowRight aria-hidden="true" data-icon="inline-end" />
-        </Link>
-      )}
+      {!onHome && <ProjectSection entries={openSource} title="Open Source" />}
     </div>
   );
 }

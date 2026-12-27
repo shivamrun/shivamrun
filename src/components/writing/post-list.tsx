@@ -49,10 +49,10 @@ export function PostDetails({
 
 export function PostList({
   posts,
-  heading: Heading = "h2",
+  variant = "archive",
 }: {
   posts: readonly Post[];
-  heading?: "h2" | "h3";
+  variant?: "archive" | "home";
 }) {
   if (posts.length === 0) {
     return (
@@ -74,16 +74,60 @@ export function PostList({
     );
   }
 
+  if (variant === "home") {
+    return (
+      <ItemGroup className="gap-0">
+        {posts.map((post) => (
+          <li
+            className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:gap-5"
+            key={post.slug}
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <h3 className="text-base font-medium wrap-anywhere">
+                <Link className="hover:underline" href={postHref(post.slug)}>
+                  {post.title}
+                </Link>
+              </h3>
+              <p className="wrap-anywhere text-muted-foreground">
+                {post.summary}
+              </p>
+              {post.tags.length > 0 && (
+                <ul
+                  aria-label="Topics"
+                  className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"
+                >
+                  {post.tags.map((tag) => (
+                    <li
+                      className="flex min-w-0 items-center gap-2 wrap-anywhere before:content-['·'] first:before:content-none"
+                      key={tag}
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground sm:w-44 sm:shrink-0 sm:pt-1 sm:text-end">
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              <span aria-hidden="true"> · </span>
+              {post.readingMinutes} min read
+            </p>
+          </li>
+        ))}
+      </ItemGroup>
+    );
+  }
+
   return (
     <ItemGroup>
       {posts.map((post) => (
         <Item className="items-start" key={post.slug} render={<li />}>
           <ItemContent className="min-w-0 gap-0">
-            <Heading className="font-medium">
+            <h2 className="font-medium">
               <Link className="underline" href={postHref(post.slug)}>
                 {post.title}
               </Link>
-            </Heading>
+            </h2>
             <ItemDescription className="line-clamp-none">
               {post.summary}
             </ItemDescription>

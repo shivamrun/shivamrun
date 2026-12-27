@@ -1,0 +1,26 @@
+---
+title: Writing belongs next to the work
+summary: A few notes on borrowing the project list’s layout for articles, and what a longer title reveals about the design.
+date: 2026-12-27
+tags: [Design, Frontend, Portfolio]
+---
+
+The writing section started with a single post called “Hello, world.” Two words fit almost anywhere, which made it a poor test for the homepage. I could give that title a border, an arrow, and a generous amount of padding and the whole thing would still look tidy. The more interesting question was how the section would read once it had a longer title, a useful summary, and several topics.
+
+The [projects list](/projects) already had a pattern I liked. The name and description do most of the work. Images and links help when they’re available, and the entry still makes sense when it’s just text. I wanted the writing section to feel like it belonged on the same page.
+
+## Give the summary room to do its job
+
+A project description tells you what someone built. An article summary has a slightly different job. It gives a reader enough context to decide whether to open the piece. A title like “Writing belongs next to the work” could be about documentation, a studio practice, or a portfolio. The summary narrows it down to a layout decision.
+
+That’s why the title and summary sit together, with the topics underneath. On a wider screen, the date and reading time sit in a column on the right. I can scan the left edge for something interesting, then glance at the same spot on each row to see how long it is. On a phone, the date and reading time go below the topics.
+
+## Keep topics useful when they wrap
+
+I originally put the topics on the right. That worked with a short label like “Design,” but a post with several topics could take up more space than the date and reading time ever needed. Moving the topics under the summary gives them room to wrap while the date and reading time stay aligned across posts. The topics are plain text with a dot between them, so they’re easy to separate at a glance.
+
+The small detail that mattered most was letting the text column shrink. In a flex row, a long word can make the main column insist on more space than it has. Giving that column `min-width: 0` leaves room for the date, and allowing words to wrap keeps a long title or topic inside its column. Those two details are hard to notice with “Hello, world.” They’re easy to notice when the post is about `scrollbar-gutter`.
+
+## Preview with something you would actually publish
+
+An empty row tells me whether spacing is consistent. A complete article tells me whether the title and summary are doing different jobs, whether the topics feel worth showing, and whether the date is easy to find. For the next layout pass, I’ll start with a real paragraph and a title long enough to wrap. That gives me something concrete to judge before I touch the spacing.

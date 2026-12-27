@@ -1,19 +1,53 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/lib/projects";
+import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+function ExternalLinkArrow({ href }: { href: string }) {
+  const url = URL.parse(href, site.url);
+  if (
+    !url ||
+    (url.protocol !== "https:" && url.protocol !== "http:") ||
+    url.origin === site.url
+  ) {
+    return null;
+  }
+
+  return (
+    <ArrowUpRight
+      aria-hidden="true"
+      className="inline-block size-3.5 ms-1 align-text-bottom transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    />
+  );
+}
 
 export function ProjectDetails({ project }: { project: Project }) {
-  const { categories, links, milestone } = project;
+  const { categories, highlights, milestone } = project;
 
   return (
     <>
+      {highlights && highlights.length > 0 && (
+        <ul
+          aria-label="Project highlights"
+          className="mb-2 list-['-_'] space-y-1 ps-5 text-[15px] -ml-1.5"
+        >
+          {highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      )}
       {categories && categories.length > 0 && (
-        <ul aria-label="Categories" className="mt-1.5 flex flex-wrap gap-1">
+        <ul
+          aria-label="Categories"
+          className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"
+        >
           {categories.map((category) => (
-            <li key={category}>
-              <Badge className="h-auto whitespace-normal" variant="secondary">
-                {category}
-              </Badge>
+            <li
+              key={category}
+              className="flex items-center gap-2 before:content-['·'] first:before:content-none"
+            >
+              {category}
             </li>
           ))}
         </ul>
@@ -21,25 +55,47 @@ export function ProjectDetails({ project }: { project: Project }) {
       {milestone && (
         <p className="mt-1 text-sm">
           <strong>{milestone.value}</strong> · {milestone.period} ·{" "}
-          <a className="underline" href={milestone.source}>
+          <a
+            className="group text-muted-foreground transition-colors hover:text-foreground"
+            href={milestone.source}
+          >
             Source
             <span className="sr-only"> for {project.name} milestone</span>
+            <ExternalLinkArrow href={milestone.source} />
           </a>
         </p>
       )}
-      {links && links.length > 0 && (
-        <ul className="mt-1 flex flex-wrap gap-2 text-sm">
-          {links.map(({ label, href }) => (
-            <li key={`${label}:${href}`}>
-              <a className="underline" href={href}>
-                {label}
-                <span className="sr-only"> for {project.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </>
+  );
+}
+
+export function ProjectLinks({
+  project,
+  className,
+}: {
+  project: Project;
+  className?: string;
+}) {
+  if (!project.links?.length) return null;
+
+  return (
+    <ul
+      aria-label={`Links for ${project.name}`}
+      className={cn("flex flex-wrap gap-x-3 gap-y-1 text-sm", className)}
+    >
+      {project.links.map(({ label, href }) => (
+        <li key={`${label}:${href}`}>
+          <a
+            className="group wrap-anywhere text-muted-foreground transition-colors hover:text-foreground"
+            href={href}
+          >
+            {label}
+            <span className="sr-only"> for {project.name}</span>
+            <ExternalLinkArrow href={href} />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

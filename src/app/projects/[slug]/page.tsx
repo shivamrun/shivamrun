@@ -7,6 +7,7 @@ import { ArticleBody } from "@/components/mdx/mdx-content";
 import {
   ProjectCover,
   ProjectDetails,
+  ProjectLinks,
 } from "@/components/projects/project-details";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -68,6 +69,7 @@ async function ProjectContent(props: ProjectPageProps) {
         <p className="mt-2">{project.description}</p>
       </header>
       <ProjectDetails project={project} />
+      <ProjectLinks className="mt-1" project={project} />
       <ProjectCover project={project} />
       <ArticleBody>
         <Content />
