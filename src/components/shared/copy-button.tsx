@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, CircleAlert, Copy } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -8,6 +9,7 @@ export function CopyButton({
   label,
   getText,
   icon,
+  iconOnly = false,
   onFailure,
   variant = "outline",
 }: {
@@ -15,10 +17,14 @@ export function CopyButton({
   label: string;
   getText: () => string;
   icon?: ReactNode;
+  iconOnly?: boolean;
   onFailure?: (text: string) => void;
   variant?: "outline" | "ghost";
 }) {
-  const [feedback, setFeedback] = useState("");
+  const [feedback, setFeedback] = useState<"" | "Copied" | "Could not copy">(
+    "",
+  );
+  const FeedbackIcon = feedback === "Copied" ? Check : CircleAlert;
 
   useEffect(() => {
     if (!feedback) return;
@@ -41,12 +47,22 @@ export function CopyButton({
     <Button
       className={className}
       onClick={copy}
-      size="sm"
+      size={iconOnly ? "icon-sm" : "sm"}
       type="button"
       variant={variant}
     >
-      {icon}
-      <span aria-hidden="true">{feedback || label}</span>
+      {iconOnly ? (
+        feedback ? (
+          <FeedbackIcon aria-hidden="true" />
+        ) : (
+          (icon ?? <Copy aria-hidden="true" />)
+        )
+      ) : (
+        <>
+          {icon}
+          <span aria-hidden="true">{feedback || label}</span>
+        </>
+      )}
       <span className="sr-only">{label}</span>
       <span aria-live="polite" className="sr-only" role="status">
         {feedback}

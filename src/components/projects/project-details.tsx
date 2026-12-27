@@ -1,26 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { ExternalLinkArrow } from "@/components/shared/external-link-arrow";
 import type { Project } from "@/lib/projects";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-function ExternalLinkArrow({ href }: { href: string }) {
-  const url = URL.parse(href, site.url);
-  if (
-    !url ||
-    (url.protocol !== "https:" && url.protocol !== "http:") ||
-    url.origin === site.url
-  ) {
-    return null;
-  }
-
-  return (
-    <ArrowUpRight
-      aria-hidden="true"
-      className="inline-block size-3.5 ms-1 align-text-bottom transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-    />
-  );
-}
 
 export function ProjectHighlights({
   highlights,

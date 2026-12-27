@@ -82,7 +82,12 @@ const withMDX = createMDX({
       "remark-reading-time/mdx",
       resolve("src/lib/remark-article-headings.mjs"),
     ],
-    rehypePlugins: ["rehype-highlight"],
+    rehypePlugins: [
+      [
+        resolve("src/lib/rehype-shiki.mjs"),
+        { addLanguageClass: true, stripEndNewline: false },
+      ],
+    ],
   },
 });
 

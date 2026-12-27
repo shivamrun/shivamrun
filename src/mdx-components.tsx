@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { CodeBlock } from "@/components/mdx/mdx-code-block";
 import {
+  ArticleLink,
   articleHeading,
   Callout,
   Demo,
@@ -22,6 +23,7 @@ const components: MDXComponents = {
   Callout,
   Demo,
   Figure,
+  a: ArticleLink,
   h1: articleHeading("h1"),
   h2: articleHeading("h2"),
   h3: articleHeading("h3"),
