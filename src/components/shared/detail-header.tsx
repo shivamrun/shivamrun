@@ -22,26 +22,24 @@ export function DetailHeader({
     : projectHref(frontmatter.slug);
 
   return (
-    <header className="mb-8">
-      {/* Metadata */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <header className="mb-6 flex flex-col wrap-anywhere sm:mb-8">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        {title}
+      </h1>
+
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:order-first sm:mb-4 sm:gap-3 sm:text-sm">
         {frontmatter.date && (
-          <time
-            className="text-sm text-muted-foreground"
-            dateTime={frontmatter.date}
-          >
+          <time dateTime={frontmatter.date}>
             {formatDate(frontmatter.date)}
           </time>
         )}
 
-        <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 sm:ms-auto sm:justify-end sm:gap-x-4 sm:gap-y-2">
           {isPost ? (
-            <span className="text-sm text-muted-foreground">
-              {frontmatter.readingMinutes} min read
-            </span>
+            <span>{frontmatter.readingMinutes} min read</span>
           ) : (
             <ProjectLinks
-              className="justify-end"
+              className="gap-x-2 text-xs sm:justify-end sm:gap-x-3 sm:text-sm"
               project={frontmatter}
               variant="metadata"
             />
@@ -55,13 +53,7 @@ export function DetailHeader({
         </div>
       </div>
 
-      {/* Heading */}
-      <h1 className="text-3xl font-semibold tracking-tight wrap-anywhere">
-        {title}
-      </h1>
-
-      {/* Description */}
-      <p className="mt-3 leading-relaxed text-muted-foreground">
+      <p className="mt-1 leading-normal text-muted-foreground sm:mt-3 sm:leading-relaxed">
         {description}
       </p>
 

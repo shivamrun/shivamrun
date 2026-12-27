@@ -12,19 +12,19 @@ export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
   return (
     <ul
       aria-label="Contact and subscription links"
-      className="flex flex-wrap items-center gap-x-2 gap-y-1"
+      className="-ms-1 flex min-w-0 flex-wrap items-center gap-x-1 sm:ms-0 sm:gap-x-2 sm:gap-y-1"
     >
       {links.map(({ label, href }) => (
         <li key={href}>
           <a
-            className="group inline-flex min-h-8 items-center gap-1 px-2 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="group inline-flex min-h-9 items-center gap-1 px-1 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-8 sm:px-2"
             href={href}
           >
             {label}
             {/^https?:\/\//i.test(href) && (
               <ArrowUpRight
                 aria-hidden="true"
-                className="size-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                className="size-3 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:size-3.5"
               />
             )}
           </a>

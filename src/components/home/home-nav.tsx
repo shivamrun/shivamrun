@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { ProjectNavIcon } from "./project-nav-icon";
 
 const navLinkClass =
-  "rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-11 items-center gap-0.5 whitespace-nowrap rounded-sm px-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-0 sm:gap-1 sm:px-0";
 
 const projectIcons = Object.fromEntries(
   projectsWithCaseStudies.flatMap(({ artwork, slug }) =>
@@ -22,11 +22,11 @@ export function HomeNav() {
   return (
     <nav
       aria-label="Primary"
-      className="flex items-start justify-between gap-4 text-sm"
+      className="flex items-center justify-between gap-2 pb-2 text-xs min-[380px]:text-sm sm:items-start sm:gap-4 sm:pb-0"
     >
       <Link
         aria-label="Home"
-        className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 mt-1"
+        className="inline-flex size-11 pt-1 shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 [&_img]:size-9 sm:mt-1 sm:size-auto sm:[&_img]:size-[75px]"
         href="/"
       >
         <Suspense fallback={siteIcon}>
@@ -34,7 +34,7 @@ export function HomeNav() {
         </Suspense>
       </Link>
 
-      <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1 sm:gap-x-5 sm:gap-y-2">
         <Link href="/projects" className={navLinkClass}>
           Projects
         </Link>
@@ -43,7 +43,7 @@ export function HomeNav() {
         </Link>
         {site.profiles.map(({ href, label }) => (
           <a
-            className={`group inline-flex items-center gap-1 ${navLinkClass}`}
+            className={`group ${navLinkClass}`}
             href={href}
             key={href}
             rel="noopener noreferrer"
@@ -52,7 +52,7 @@ export function HomeNav() {
             {label}
             <ArrowUpRight
               aria-hidden="true"
-              className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="size-3 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:size-3.5"
             />
           </a>
         ))}

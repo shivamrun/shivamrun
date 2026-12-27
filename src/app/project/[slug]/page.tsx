@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleBody } from "@/components/mdx/mdx-content";
 import { ProjectCover } from "@/components/projects/project-details";
+import { MoreProjects } from "@/components/projects/project-showcase";
 import { DetailHeader } from "@/components/shared/detail-header";
 import { pageMetadata } from "@/lib/page-metadata";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
@@ -56,6 +57,7 @@ async function ProjectContent(props: ProjectPageProps) {
       <ArticleBody>
         <Content />
       </ArticleBody>
+      <MoreProjects excludeSlug={project.slug} />
     </>
   );
 }

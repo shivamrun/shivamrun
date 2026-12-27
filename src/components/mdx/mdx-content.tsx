@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ExternalLinkArrow } from "@/components/shared/external-link-arrow";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -16,7 +15,8 @@ export function ArticleBody({ children }: { children: ReactNode }) {
         "[&_:is(p:has(code),li:has(>code))]:leading-[1.9]",
         "[&_li]:text-muted-foreground",
         "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5 [&_:is(ol,ul)>li+li]:mt-1.5",
-        "[&_blockquote]:ps-4",
+        "[&_blockquote]:ps-3 sm:[&_blockquote]:ps-4",
+        "[&_:is(iframe,img,video)]:max-w-full [&_:is(img,video)]:h-auto",
         "[&_code:not(pre_*)]:rounded-sm [&_code:not(pre_*)]:bg-muted [&_code:not(pre_*)]:px-1 [&_code:not(pre_*)]:py-0.5 [&_code:not(pre_*)]:text-[0.875em] [&_code:not(pre_*)]:text-foreground",
       ].join(" ")}
     >
@@ -50,30 +50,11 @@ export function Callout({
 }) {
   return (
     <Alert role="note">
-      <AlertTitle>{title ?? (kind === "tip" ? "Tip" : "Note")}</AlertTitle>
+      <AlertTitle className="text-[1.0625rem] font-semibold">
+        {title ?? (kind === "tip" ? "Tip" : "Note")}
+      </AlertTitle>
       <AlertDescription>{children}</AlertDescription>
     </Alert>
-  );
-}
-
-export function Figure({
-  alt,
-  caption,
-  height,
-  src,
-  width,
-}: {
-  alt: string;
-  caption?: ReactNode;
-  height: number;
-  src: string;
-  width: number;
-}) {
-  return (
-    <figure>
-      <Image alt={alt} height={height} src={src} unoptimized width={width} />
-      {caption && <figcaption className="text-sm">{caption}</figcaption>}
-    </figure>
   );
 }
 
@@ -88,7 +69,9 @@ export function Demo({
     <Card size="sm">
       {title && (
         <CardHeader>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle className="text-[1.0625rem] font-semibold">
+            {title}
+          </CardTitle>
         </CardHeader>
       )}
       <CardContent>{children}</CardContent>
@@ -112,8 +95,7 @@ export function Table({
       )}
       containerProps={{
         "aria-label": "Scrollable table",
-        className:
-          "max-w-full rounded-lg border border-border/60 bg-muted/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        className: "max-w-full rounded-lg border border-border/60 bg-muted/40",
         role: "region",
         tabIndex: 0,
       }}
@@ -121,7 +103,16 @@ export function Table({
   );
 }
 
-export function articleHeading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
+const articleHeadingSizes = {
+  h1: "text-2xl",
+  h2: "text-xl",
+  h3: "text-[1.0625rem]",
+  h4: "text-[1.0625rem]",
+  h5: "text-[1.0625rem]",
+  h6: "text-[1.0625rem]",
+};
+
+export function articleHeading(Tag: keyof typeof articleHeadingSizes) {
   return function ArticleHeading({
     children,
     id,
@@ -132,7 +123,7 @@ export function articleHeading(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
         {...props}
         className={cn(
           "font-semibold",
-          Tag === "h2" && "text-xl",
+          articleHeadingSizes[Tag],
           id && "relative",
           props.className,
         )}

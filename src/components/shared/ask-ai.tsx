@@ -13,7 +13,7 @@ import { CopyButton } from "@/components/shared/copy-button";
 import { Textarea } from "@/components/ui/textarea";
 
 const actionClassName =
-  "flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors hover:bg-accent focus-visible:bg-accent";
+  "flex min-h-9 items-center gap-2 rounded-sm px-2 py-1 text-sm transition-colors hover:bg-accent focus-visible:bg-accent sm:min-h-0 sm:py-1.5";
 
 const providers = [
   {
@@ -57,7 +57,7 @@ export function AskAi({
     <Popover>
       <PopoverTrigger
         aria-label={`Ask AI about this ${kind}`}
-        className="inline-flex shrink-0 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="inline-flex min-h-11 shrink-0 items-center gap-1 text-muted-foreground transition-colors hover:text-foreground sm:min-h-0"
       >
         Ask AI
         <ChevronDown aria-hidden="true" className="size-3.5" />
@@ -66,7 +66,7 @@ export function AskAi({
       <PopoverContent
         align="end"
         sideOffset={6}
-        className="z-20 w-44 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-popover-foreground"
+        className="z-20 w-41 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1 text-popover-foreground sm:w-44"
       >
         <PopoverTitle className="sr-only">
           Ask AI about this {kind}
@@ -106,7 +106,7 @@ export function AskAi({
           })}
         </ul>
 
-        <div className="mt-1 border-t border-border pt-1">
+        <div className="mt-0.5 border-t border-border pt-0.5 sm:mt-1 sm:pt-1">
           <CopyButton
             className={`${actionClassName} h-auto w-full justify-start border-0 font-normal tracking-normal dark:hover:bg-accent`}
             getText={() => prompt}

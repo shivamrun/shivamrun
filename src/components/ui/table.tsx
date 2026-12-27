@@ -2,29 +2,31 @@
 
 import { cn } from "cn";
 import type * as React from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 function Table({
   className,
-  containerProps,
+  containerProps: { className: containerClassName, ...viewportProps } = {},
   ...props
 }: React.ComponentProps<"table"> & {
   containerProps?: React.ComponentProps<"div">;
 }) {
   return (
-    <div
-      {...containerProps}
-      data-slot="table-container"
-      className={cn(
-        "relative w-full overflow-x-auto",
-        containerProps?.className,
-      )}
+    <ScrollArea
+      className={cn("w-full min-w-0", containerClassName)}
+      orientation="horizontal"
+      type="auto"
+      viewportProps={{
+        ...viewportProps,
+        className: "overscroll-x-contain data-[overflow-x]:pb-2.5",
+      }}
     >
       <table
         data-slot="table"
         className={cn("w-full caption-bottom text-sm", className)}
         {...props}
       />
-    </div>
+    </ScrollArea>
   );
 }
 

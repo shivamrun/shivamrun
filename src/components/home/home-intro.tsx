@@ -7,7 +7,7 @@ export function HomeIntro() {
       <h1 className="text-3xl font-semibold" id="home-greeting">
         Hi, I’m {site.ownerName}
       </h1>
-      <div className="space-y-3 [&_p]:text-muted-foreground text-base mt-8">
+      <div className="space-y-3 [&_p]:text-muted-foreground text-base mt-4 sm:mt-8">
         <p>
           I&apos;m a software developer based in Pune, India. I build developer
           tools, open-source software, and internet products under{" "}
@@ -39,8 +39,8 @@ export function HomeIntro() {
           </InlineLogoLink>
           .
         </p>
-        <div className="space-y-3 mt-8">
-          <h2 className="font-medium text-[15px]">Previously</h2>
+        <div className="space-y-3 mt-5 sm:mt-8">
+          <h2 className="text-lg font-semibold">Previously</h2>
           <p>
             I started with cybersecurity and bug bounty hunting at around 15,
             receiving acknowledgements from Microsoft and NCIIPC. My first
@@ -59,8 +59,8 @@ export function HomeIntro() {
             and have built products independently for clients.
           </p>
         </div>
-        <div className="space-y-3 mt-8">
-          <h2 className="font-medium text-[15px]">On the side</h2>
+        <div className="space-y-3 mt-5 sm:mt-8">
+          <h2 className="text-lg font-semibold">On the side</h2>
           <p>
             I maintain{" "}
             <InlineLogoLink

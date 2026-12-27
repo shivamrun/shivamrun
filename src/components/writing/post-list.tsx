@@ -42,11 +42,11 @@ export function PostList({
     <ItemGroup className="gap-0">
       {posts.map((post) => (
         <li
-          className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:gap-5"
+          className="flex flex-col gap-2 py-3 md:flex-row md:items-start md:gap-5"
           key={post.slug}
         >
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <Title className="text-base font-medium wrap-anywhere">
+            <Title className="text-[1.0625rem] font-semibold wrap-anywhere">
               <Link className="link-underline" href={postHref(post.slug)}>
                 {post.title}
               </Link>
@@ -70,7 +70,7 @@ export function PostList({
               </ul>
             )}
           </div>
-          <p className="text-xs text-muted-foreground sm:w-44 sm:shrink-0 sm:pt-1 sm:text-end">
+          <p className="text-xs text-muted-foreground md:shrink-0 md:pt-1 md:text-end">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
             {post.readingMinutes} min read

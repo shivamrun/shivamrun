@@ -1,11 +1,11 @@
 import type { MDXComponents } from "mdx/types";
+import { ArticleImage, Figure } from "@/components/mdx/article-image";
 import { CodeBlock } from "@/components/mdx/mdx-code-block";
 import {
   ArticleLink,
   articleHeading,
   Callout,
   Demo,
-  Figure,
   Table,
 } from "@/components/mdx/mdx-content";
 import { Separator } from "@/components/ui/separator";
@@ -31,6 +31,7 @@ const components: MDXComponents = {
   h5: articleHeading("h5"),
   h6: articleHeading("h6"),
   hr: Separator,
+  img: ArticleImage,
   pre: CodeBlock,
   table: Table,
   caption: TableCaption,

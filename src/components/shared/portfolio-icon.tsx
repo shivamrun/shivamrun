@@ -10,10 +10,9 @@ export function PortfolioIcon({
   return (
     <Image
       alt={alt}
-      className="shrink-0 rounded-lg object-contain"
+      className="size-12 shrink-0 rounded-lg object-contain sm:size-[75px]"
       height={iconSize}
       src={src}
-      style={{ width: iconSize, height: iconSize }}
       unoptimized={unoptimized}
       width={iconSize}
     />

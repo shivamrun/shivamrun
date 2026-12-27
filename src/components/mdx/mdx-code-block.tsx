@@ -42,16 +42,16 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
       aria-label={`${label} code block`}
       data-slot="code-block"
       data-language={language}
-      className="group/code min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted/20"
+      className="group/code min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted/40"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-4 border-b border-border/60 py-1.5 ps-4 pe-1.5">
-        <span className="select-none font-mono text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-3 border-b border-border/60 py-0.5 ps-3 pe-1 sm:ps-4">
+        <span className="min-w-0 select-none font-mono text-xs wrap-anywhere text-muted-foreground">
           {label}
         </span>
 
         <CopyButton
-          className="rounded-md"
+          className="h-9 w-10 shrink-0 rounded-md sm:h-7 sm:w-8"
           getText={() => preRef.current?.textContent ?? ""}
           iconOnly
           label="Copy code"
@@ -65,8 +65,8 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
         ref={preRef}
         data-slot="article-code"
         className={cn(
-          "m-0 overflow-x-auto overscroll-x-contain",
-          "px-4 py-4 font-mono text-[13px] leading-[1.7]",
+          "m-0 max-w-full overflow-x-auto overscroll-x-contain whitespace-pre",
+          "p-3 font-mono text-[13px] leading-[1.7] sm:p-4",
           "bg-transparent",
           "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
           "[&>code]:block [&>code]:min-w-max",

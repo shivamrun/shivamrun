@@ -18,7 +18,7 @@ export function RecentWriting({
   return (
     <section className={className} id="recent-writing">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-[15px] font-medium">Recent writing</h2>
+        <h2 className="text-lg font-semibold">Recent writing</h2>
         <HomeSectionLink href="/blogs">All writing</HomeSectionLink>
       </div>
       <div className="mt-3">

@@ -16,7 +16,7 @@ export function ProjectHighlights({
     <ul
       aria-label="Project highlights"
       className={cn(
-        "mb-2 list-['-_'] space-y-1 ps-5 text-[15px] -ml-1.5",
+        "mb-2 list-['-_'] space-y-1 ps-4 text-[15px] marker:text-muted-foreground",
         className,
       )}
     >
@@ -89,7 +89,7 @@ export function ProjectLinks({
             className={cn(
               "group wrap-anywhere text-muted-foreground transition-colors hover:text-foreground",
               isMetadata &&
-                "underline decoration-muted-foreground/50 underline-offset-4",
+                "inline-block py-3 underline decoration-muted-foreground/50 underline-offset-4 sm:py-0",
             )}
             href={href}
           >

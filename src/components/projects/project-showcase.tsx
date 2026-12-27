@@ -9,6 +9,7 @@ import { PortfolioIcon } from "@/components/shared/portfolio-icon";
 import { ItemGroup } from "@/components/ui/item";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { type Project, projectHref } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 function ProjectItem({
   project,
@@ -21,7 +22,7 @@ function ProjectItem({
   const cover = project.featured && artwork?.kind === "image" ? artwork : null;
 
   return (
-    <li className="flex items-start gap-4 py-3">
+    <li className="flex flex-col gap-3 py-3 sm:flex-row sm:items-start sm:gap-4">
       {artwork && !cover && (
         <PortfolioIcon
           alt={artwork.kind === "image" ? artwork.alt : undefined}
@@ -30,23 +31,23 @@ function ProjectItem({
         />
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 wrap-anywhere md:flex-row md:items-start md:gap-5">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <Title className="font-medium text-base">
+          <Title className="text-[1.0625rem] font-semibold">
             <Link href={projectHref(project.slug)} className="link-underline">
               {project.name}
             </Link>
           </Title>
           <p className="text-muted-foreground">{project.description}</p>
 
-          <div className="">
+          <div>
             <ProjectDetails project={project} />
           </div>
 
           {cover && <ProjectCover project={project} />}
         </div>
         <ProjectLinks
-          className="sm:max-w-[40%] sm:justify-end sm:text-end"
+          className="md:max-w-[40%] md:justify-end md:text-end"
           project={project}
         />
       </div>
@@ -55,28 +56,30 @@ function ProjectItem({
 }
 
 function ProjectSection({
+  className,
   title,
   entries,
-  onHome = false,
+  showAllLink = false,
 }: {
+  className?: string;
   title?: string;
   entries: readonly Project[];
-  onHome?: boolean;
+  showAllLink?: boolean;
 }) {
-  if (entries.length === 0 && !onHome) return null;
+  if (entries.length === 0 && !showAllLink) return null;
 
   return (
-    <section className="[&+section]:mt-4">
+    <section className={cn("[&+section]:mt-4", className)}>
       {title && (
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 className="text-[15px] font-medium">{title}</h2>
-          {onHome && (
+          <h2 className="text-lg font-semibold">{title}</h2>
+          {showAllLink && (
             <HomeSectionLink href="/projects">All projects</HomeSectionLink>
           )}
         </div>
       )}
       {entries.length > 0 && (
-        <ItemGroup className={onHome ? "mt-3 gap-0" : undefined}>
+        <ItemGroup className={showAllLink ? "mt-3 gap-0" : undefined}>
           {entries.map((project) => (
             <ProjectItem
               key={project.slug}
@@ -87,6 +90,23 @@ function ProjectSection({
         </ItemGroup>
       )}
     </section>
+  );
+}
+
+export function MoreProjects({ excludeSlug }: { excludeSlug: string }) {
+  const entries = projectsWithCaseStudies
+    .filter(({ slug }) => slug !== excludeSlug)
+    .slice(0, 2);
+
+  if (entries.length === 0) return null;
+
+  return (
+    <ProjectSection
+      className="mt-8"
+      entries={entries}
+      showAllLink
+      title="More projects"
+    />
   );
 }
 
@@ -111,7 +131,7 @@ export function ProjectShowcase({
     <div className={onHome ? undefined : "mt-4"}>
       <ProjectSection
         entries={onHome ? selected.slice(0, 2) : selected}
-        onHome={onHome}
+        showAllLink={onHome}
         title={onHome ? "Selected works" : undefined}
       />
       {!onHome && <ProjectSection entries={openSource} title="Open Source" />}

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const copyrightYear = new Date().getUTCFullYear();
-const container = "mx-auto w-full max-w-4xl px-4";
+const container = "mx-auto w-full min-w-0 max-w-4xl px-4 sm:px-6";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -45,28 +45,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <header className={`${container} py-4`}>
+        <header className={`${container} py-2 sm:py-4`}>
           <HomeNav />
         </header>
         <main
-          className={`${container} flex-1 py-6`}
+          className={`${container} flex-1 pt-2 pb-4 text-base sm:py-6`}
           id="main-content"
           tabIndex={-1}
         >
           {children}
         </main>
-        <footer className={`${container} pb-4`} id="bottom">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-muted/60 px-4 py-3 text-sm text-muted-foreground">
-            <small className="w-full text-sm sm:me-auto sm:w-auto">
+        <footer className={`${container} pb-3 sm:pb-4`} id="bottom">
+          <div className="flex flex-wrap items-center justify-between gap-x-1 text-xs text-muted-foreground sm:gap-x-5 sm:gap-y-1 sm:rounded-xl sm:bg-muted/60 sm:px-4 sm:py-2.5 sm:text-sm">
+            <p className="w-full text-inherit sm:me-auto sm:w-auto">
               © {copyrightYear} {site.name}
-            </small>
+            </p>
             <ContactLinks includeRss />
             <a
-              className="inline-flex min-h-8 items-center gap-1 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-8"
               href="#top"
             >
               Back to top
-              <ArrowUp aria-hidden="true" className="size-3.5" />
+              <ArrowUp aria-hidden="true" className="size-3 sm:size-3.5" />
             </a>
           </div>
         </footer>
