@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-semibold wrap-anywhere">
+        <h1 className="text-3xl font-semibold wrap-anywhere">
           Things I’ve built
         </h1>
         {projectsWithCaseStudies.length === 0 && (

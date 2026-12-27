@@ -112,6 +112,15 @@
   html {
     @apply font-sans;
   }
+  :is(
+    a[href],
+    button,
+    input:is([type="button"], [type="submit"], [type="reset"], [type="image"]),
+    [role="button"],
+    [role="link"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
   :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
     font-family: var(--font-rethink-sans), sans-serif;
   }

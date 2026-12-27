@@ -11,6 +11,7 @@ export function ArticleBody({ children }: { children: ReactNode }) {
     <div
       className={[
         "mt-4 space-y-3 wrap-anywhere",
+        "[&_:is(p,li)]:text-muted-foreground",
         "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5",
         "[&_blockquote]:ps-4 [&_a:not([data-slot=button])]:underline",
       ].join(" ")}

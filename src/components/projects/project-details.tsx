@@ -22,21 +22,36 @@ function ExternalLinkArrow({ href }: { href: string }) {
   );
 }
 
+export function ProjectHighlights({
+  highlights,
+  className,
+}: {
+  highlights: Project["highlights"];
+  className?: string;
+}) {
+  if (!highlights?.length) return null;
+
+  return (
+    <ul
+      aria-label="Project highlights"
+      className={cn(
+        "mb-2 list-['-_'] space-y-1 ps-5 text-[15px] -ml-1.5",
+        className,
+      )}
+    >
+      {highlights.map((highlight) => (
+        <li key={highlight}>{highlight}</li>
+      ))}
+    </ul>
+  );
+}
+
 export function ProjectDetails({ project }: { project: Project }) {
   const { categories, highlights, milestone } = project;
 
   return (
     <>
-      {highlights && highlights.length > 0 && (
-        <ul
-          aria-label="Project highlights"
-          className="mb-2 list-['-_'] space-y-1 ps-5 text-[15px] -ml-1.5"
-        >
-          {highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-      )}
+      <ProjectHighlights highlights={highlights} />
       {categories && categories.length > 0 && (
         <ul
           aria-label="Categories"
@@ -72,11 +87,15 @@ export function ProjectDetails({ project }: { project: Project }) {
 export function ProjectLinks({
   project,
   className,
+  variant = "default",
 }: {
   project: Project;
   className?: string;
+  variant?: "default" | "metadata";
 }) {
   if (!project.links?.length) return null;
+
+  const isMetadata = variant === "metadata";
 
   return (
     <ul
@@ -86,7 +105,11 @@ export function ProjectLinks({
       {project.links.map(({ label, href }) => (
         <li key={`${label}:${href}`}>
           <a
-            className="group wrap-anywhere text-muted-foreground transition-colors hover:text-foreground"
+            className={cn(
+              "group wrap-anywhere text-muted-foreground transition-colors hover:text-foreground",
+              isMetadata &&
+                "underline decoration-muted-foreground/50 underline-offset-4",
+            )}
             href={href}
           >
             {label}

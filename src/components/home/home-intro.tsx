@@ -70,7 +70,7 @@ export function HomeIntro() {
             >
               Better Auth Referral
             </InlineLogoLink>
-            , with over 17k npm downloads, and{" "}
+            , with over 17k NPM downloads, and{" "}
             <InlineLogoLink
               href="https://upload-sdk.dev"
               logo="/icons/upload-sdk.dev.jpg"

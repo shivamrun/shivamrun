@@ -20,6 +20,7 @@ const projectArtwork = z.discriminatedUnion("kind", [
 export const projectFrontmatter = z.strictObject({
   name: nonEmptyText,
   description: nonEmptyText,
+  date: nonEmptyText.pipe(z.iso.date()).optional(),
   section: z.enum(["selected", "open-source"]),
   order: z.int().nonnegative().default(Number.MAX_SAFE_INTEGER),
   featured: z.boolean().optional(),

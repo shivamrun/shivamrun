@@ -8,7 +8,8 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { ItemGroup } from "@/components/ui/item";
-import { formatPostDate, type Post, postHref } from "@/lib/posts";
+import { formatDate } from "@/lib/format-date";
+import { type Post, postHref } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export function PostDetails({
@@ -16,7 +17,7 @@ export function PostDetails({
   showAuthor = false,
   className = "mt-1",
 }: {
-  post: Post;
+  post: Pick<Post, "author" | "date" | "readingMinutes" | "tags">;
   showAuthor?: boolean;
   className?: string;
 }) {
@@ -24,7 +25,7 @@ export function PostDetails({
     <div className={`${className} text-sm`}>
       <p>
         {showAuthor && <>{post.author} · </>}
-        <time dateTime={post.date}>{formatPostDate(post.date)}</time> ·{" "}
+        <time dateTime={post.date}>{formatDate(post.date)}</time> ·{" "}
         {post.readingMinutes} min read
       </p>
       {post.tags.length > 0 && (
@@ -102,7 +103,7 @@ export function PostList({
             )}
           </div>
           <p className="text-xs text-muted-foreground sm:w-44 sm:shrink-0 sm:pt-1 sm:text-end">
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
             {post.readingMinutes} min read
           </p>

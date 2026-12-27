@@ -33,11 +33,6 @@ const postFrontmatter = z
     message: "Required with coverAlt",
   });
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-});
-
 function parsePost(path: string) {
   const file = `src/content/posts/${path.slice(2)}`;
   const {
@@ -91,8 +86,4 @@ export function getPublishedPosts(): readonly Post[] {
 
 export function postHref(slug: string) {
   return `/posts/${slug}`;
-}
-
-export function formatPostDate(date: string) {
-  return dateFormatter.format(new Date(date));
 }

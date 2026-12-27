@@ -1,16 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export function CopyButton({
+  className,
   label,
   getText,
+  icon,
   onFailure,
+  variant = "outline",
 }: {
+  className?: string;
   label: string;
   getText: () => string;
+  icon?: ReactNode;
   onFailure?: (text: string) => void;
+  variant?: "outline" | "ghost";
 }) {
   const [feedback, setFeedback] = useState("");
 
@@ -32,7 +38,14 @@ export function CopyButton({
   }
 
   return (
-    <Button onClick={copy} size="sm" type="button" variant="outline">
+    <Button
+      className={className}
+      onClick={copy}
+      size="sm"
+      type="button"
+      variant={variant}
+    >
+      {icon}
       <span aria-hidden="true">{feedback || label}</span>
       <span className="sr-only">{label}</span>
       <span aria-live="polite" className="sr-only" role="status">
