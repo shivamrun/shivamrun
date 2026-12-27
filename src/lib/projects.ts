@@ -79,13 +79,5 @@ export const projects: readonly Project[] = [
       },
     ],
     artwork: { kind: "icon", src: "/icons/context.dev.png" },
-  },
-  {
-    slug: "portfolio",
-    name: "Portfolio",
-    description: "My personal site for sharing work and writing.",
-    section: "selected",
-    categories: ["Next.js", "TypeScript"],
-    artwork: { kind: "icon", src: "/site-icon.png" },
-  },
+  }
 ];

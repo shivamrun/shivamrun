@@ -98,6 +98,10 @@
   --sidebar-ring: var(--ring);
 }
 
+@utility link-underline {
+  @apply text-foreground underline decoration-dotted decoration-foreground/20 underline-offset-4 transition-colors duration-75 hover:decoration-solid hover:decoration-foreground/80 motion-reduce:transition-none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -36,7 +36,7 @@ function ProjectItem({
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-5">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Title className="font-medium text-base">
-            <Link href={projectHref(project.slug)} className="hover:underline">
+            <Link href={projectHref(project.slug)} className="link-underline">
               {project.name}
             </Link>
           </Title>

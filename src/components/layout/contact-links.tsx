@@ -17,7 +17,7 @@ export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
       {links.map(({ label, href }) => (
         <li key={href}>
           <a
-            className="group inline-flex min-h-8 items-center gap-1 rounded-md bg-background px-2 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="group inline-flex min-h-8 items-center gap-1 px-2 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
             href={href}
           >
             {label}
