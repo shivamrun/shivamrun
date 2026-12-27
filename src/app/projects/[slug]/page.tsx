@@ -60,7 +60,7 @@ export default function ProjectPage(props: ProjectPageProps) {
 
 async function ProjectContent(props: ProjectPageProps) {
   const project = await requireProject(props);
-  const Content = project.loadCaseStudy();
+  const { Content } = project;
 
   return (
     <>

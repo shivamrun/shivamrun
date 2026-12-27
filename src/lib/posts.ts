@@ -1,122 +1,74 @@
 import "server-only";
-import type { ComponentType } from "react";
-import { type ArticleHeading, postFiles } from "@/lib/mdx";
+import { z } from "zod";
+import {
+  contentSlug,
+  httpUrl,
+  nonEmptyText,
+  parseFrontmatter,
+  sitePath,
+} from "@/lib/frontmatter";
+import { postFiles } from "@/lib/mdx";
 import { site } from "@/lib/site";
 
-export type Post = {
-  slug: string;
-  title: string;
-  summary: string;
-  date: string;
-  author: string;
-  readingMinutes: number;
-  tags: string[];
-  cover?: { src: string; alt: string };
-  socialImage?: string;
-  headings: ArticleHeading[];
-  Content: ComponentType;
-};
+const draftFrontmatter = z.object({ draft: z.literal(true) });
+
+const postFrontmatter = z
+  .strictObject({
+    draft: z.literal(false).optional(),
+    title: nonEmptyText,
+    summary: nonEmptyText,
+    date: nonEmptyText.pipe(z.iso.date()),
+    author: nonEmptyText.optional(),
+    tags: z.array(nonEmptyText).default([]),
+    coverImage: nonEmptyText.optional(),
+    coverAlt: nonEmptyText.optional(),
+    socialImage: z.union([sitePath, httpUrl]).optional(),
+  })
+  .refine(({ coverImage, coverAlt }) => !coverImage || coverAlt, {
+    path: ["coverAlt"],
+    message: "Required with coverImage",
+  })
+  .refine(({ coverImage, coverAlt }) => !coverAlt || coverImage, {
+    path: ["coverImage"],
+    message: "Required with coverAlt",
+  });
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   dateStyle: "medium",
   timeZone: "UTC",
 });
 
-function parsePost(path: string): Post | null {
-  const filename = path.slice(2);
-  const slug = filename.slice(0, -4);
-  function invalid(field: string, expected: string): never {
-    throw new Error(`src/content/posts/${filename}: ${field} ${expected}.`);
-  }
-
+function parsePost(path: string) {
+  const file = `src/content/posts/${path.slice(2)}`;
   const {
     default: Content,
     frontmatter,
     readingTime,
     articleHeadings,
   } = postFiles(path);
-  if (
-    typeof frontmatter !== "object" ||
-    frontmatter === null ||
-    Array.isArray(frontmatter)
-  ) {
-    invalid(
-      "frontmatter",
-      "must be a YAML mapping with title, summary, and date",
-    );
-  }
-  const fields = frontmatter as Record<string, unknown>;
-  const { draft, tags = [] } = fields;
-  if (draft === true) return null;
-  if (draft !== undefined && draft !== false) {
-    invalid("draft", "must be true or false");
-  }
 
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    invalid("filename", "must use lowercase letters, numbers, or hyphens");
-  }
+  if (draftFrontmatter.safeParse(frontmatter).success) return null;
 
-  function text(field: string, required: true): string;
-  function text(field: string): string | undefined;
-  function text(field: string, required = false) {
-    const value = fields[field];
-    if (value === undefined && !required) return undefined;
-    if (typeof value !== "string" || !value.trim()) {
-      invalid(field, "must be non-empty text");
-    }
-    return value.trim();
-  }
-
-  const title = text("title", true);
-  const summary = text("summary", true);
-  const date = text("date", true);
-  const parsedDate = new Date(date);
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-    Number.isNaN(parsedDate.getTime()) ||
-    parsedDate.toISOString().slice(0, 10) !== date
-  ) {
-    invalid("date", "must be a valid publication date in YYYY-MM-DD format");
-  }
-
-  if (
-    !Array.isArray(tags) ||
-    !tags.every(
-      (tag): tag is string => typeof tag === "string" && Boolean(tag.trim()),
-    )
-  ) {
-    invalid("tags", "must be a list of non-empty strings");
-  }
-
-  const author = text("author") ?? site.ownerName;
-  const coverImage = text("coverImage");
-  const coverAlt = text("coverAlt");
-  if (coverImage && !coverAlt)
-    invalid("coverAlt", "is required with coverImage");
-  if (coverAlt && !coverImage)
-    invalid("coverImage", "is required with coverAlt");
-  const socialImage = text("socialImage");
-  const localImage =
-    socialImage?.startsWith("/") && !socialImage.startsWith("//");
-  if (
-    socialImage &&
-    !localImage &&
-    (!/^https?:\/\//i.test(socialImage) || !URL.canParse(socialImage))
-  ) {
-    invalid(
-      "socialImage",
-      "must be a local image path or an absolute HTTP or HTTPS URL",
-    );
-  }
+  const slug = contentSlug(file);
+  const {
+    title,
+    summary,
+    date,
+    author,
+    tags,
+    coverImage,
+    coverAlt,
+    socialImage,
+  } = parseFrontmatter(postFrontmatter, frontmatter, file);
 
   return {
     slug,
     title,
     summary,
     date,
-    author,
+    author: author ?? site.ownerName,
     readingMinutes: Math.max(1, Math.ceil(readingTime.minutes)),
-    tags: [...new Set(tags.map((tag) => tag.trim()))],
+    tags: [...new Set(tags)],
     cover:
       coverImage && coverAlt ? { src: coverImage, alt: coverAlt } : undefined,
     socialImage,
@@ -124,6 +76,8 @@ function parsePost(path: string): Post | null {
     Content,
   };
 }
+
+export type Post = NonNullable<ReturnType<typeof parsePost>>;
 
 const publishedPosts = postFiles
   .keys()

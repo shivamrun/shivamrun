@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getPublishedPosts } from "@/lib/posts";
-import { projects } from "@/lib/projects";
+import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 
 export const config = { matcher: ["/posts/:slug", "/projects/:slug"] };
 
@@ -13,7 +13,8 @@ export function proxy(request: NextRequest) {
     return;
   }
 
-  const entries = section === "posts" ? getPublishedPosts() : projects;
+  const entries =
+    section === "posts" ? getPublishedPosts() : projectsWithCaseStudies;
   if (!entries.some((entry) => entry.slug === slug)) {
     // The unmatched destination uses the root not-found page before streaming.
     return NextResponse.rewrite(new URL("/_not-found/missing", request.url));

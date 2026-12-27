@@ -1,15 +1,50 @@
+import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
-import { projectHref, projects } from "./src/lib/projects";
+import { parse } from "yaml";
+import { contentSlug, parseFrontmatter } from "./src/lib/frontmatter";
+import {
+  compareProjectOrder,
+  projectFrontmatter,
+  projectHref,
+} from "./src/lib/projects";
 import { getSiteOrigin } from "./src/lib/site-origin";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  redirects() {
-    return projects.flatMap((project) =>
+  async redirects() {
+    // Next loads redirects before MDX modules are compiled.
+    const directory = "src/content/projects";
+    const entries = await readdir(directory, { withFileTypes: true });
+    const filenames = entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".mdx"))
+      .map((entry) => entry.name);
+    const projects = await Promise.all(
+      filenames.map(async (filename) => {
+        const file = `${directory}/${filename}`;
+        const slug = contentSlug(file);
+        const source = await readFile(resolve(file), "utf8");
+        const match =
+          /^\uFEFF?---[ \t]*\r?\n((?:[^\n]*\n)*?)---[ \t]*(?:\r?\n|$)/.exec(
+            source,
+          );
+        let frontmatter: unknown;
+        try {
+          frontmatter = match ? parse(match[1]) : undefined;
+        } catch (cause) {
+          throw new Error(`${file}: invalid YAML frontmatter`, { cause });
+        }
+        return {
+          ...parseFrontmatter(projectFrontmatter, frontmatter, file),
+          slug,
+        };
+      }),
+    );
+
+    return projects.sort(compareProjectOrder).flatMap((project) =>
       (project.redirects ?? []).map(({ source, destination }) => ({
         source,
         destination: destination ?? projectHref(project.slug),

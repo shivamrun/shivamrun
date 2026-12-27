@@ -1,18 +1,18 @@
 import "server-only";
+import { contentSlug, parseFrontmatter } from "@/lib/frontmatter";
 import { projectFiles } from "@/lib/mdx";
-import { projects } from "@/lib/projects";
+import { compareProjectOrder, projectFrontmatter } from "@/lib/projects";
 
-const paths = new Set(projectFiles.keys());
-
-export const projectsWithCaseStudies = projects.map((project) => {
-  const filename = `${project.slug}.mdx`;
-  const path = `./${filename}`;
-
-  if (!paths.has(path)) {
-    throw new Error(
-      `Missing case study for ${project.name}: src/content/projects/${filename}`,
-    );
-  }
-
-  return { ...project, loadCaseStudy: () => projectFiles(path).default };
-});
+export const projectsWithCaseStudies = projectFiles
+  .keys()
+  .map((path) => {
+    const file = `src/content/projects/${path.slice(2)}`;
+    const slug = contentSlug(file);
+    const { default: Content, frontmatter } = projectFiles(path);
+    return {
+      ...parseFrontmatter(projectFrontmatter, frontmatter, file),
+      slug,
+      Content,
+    };
+  })
+  .sort(compareProjectOrder);
