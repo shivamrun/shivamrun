@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { site } from "@/lib/site";
+import { SiteAnchor } from "@/components/shared/site-anchor";
+import { isExternalLink, site } from "@/lib/site";
 
 export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
   const links = [...site.profiles];
@@ -16,18 +17,18 @@ export function ContactLinks({ includeRss = false }: { includeRss?: boolean }) {
     >
       {links.map(({ label, href }) => (
         <li key={href}>
-          <a
+          <SiteAnchor
             className="group inline-flex min-h-9 items-center gap-1 px-1 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-8 sm:px-2"
             href={href}
           >
             {label}
-            {/^https?:\/\//i.test(href) && (
+            {isExternalLink(href) && (
               <ArrowUpRight
                 aria-hidden="true"
                 className="size-3 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:size-3.5"
               />
             )}
-          </a>
+          </SiteAnchor>
         </li>
       ))}
     </ul>

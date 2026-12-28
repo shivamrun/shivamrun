@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { SiteAnchor } from "@/components/shared/site-anchor";
 
 export function InlineLogo({ src }: { src: string }) {
   return (
@@ -25,7 +26,7 @@ export function InlineLogoLink({
   themeColor?: CSSProperties["color"];
 }) {
   return (
-    <a
+    <SiteAnchor
       className="ml-0.5 inline-block rounded-sm px-1 text-foreground"
       href={href}
       style={
@@ -37,6 +38,6 @@ export function InlineLogoLink({
       }
     >
       <InlineLogo src={logo} /> {children}
-    </a>
+    </SiteAnchor>
   );
 }

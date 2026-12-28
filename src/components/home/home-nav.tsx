@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PortfolioIcon } from "@/components/shared/portfolio-icon";
+import { SiteAnchor } from "@/components/shared/site-anchor";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { projectHref } from "@/lib/projects";
 import { site } from "@/lib/site";
@@ -42,19 +43,17 @@ export function HomeNav() {
           Writing
         </Link>
         {site.profiles.map(({ href, label }) => (
-          <a
+          <SiteAnchor
             className={`group ${navLinkClass}`}
             href={href}
             key={href}
-            rel="noopener noreferrer"
-            target="_blank"
           >
             {label}
             <ArrowUpRight
               aria-hidden="true"
               className="size-3 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:size-3.5"
             />
-          </a>
+          </SiteAnchor>
         ))}
       </div>
     </nav>

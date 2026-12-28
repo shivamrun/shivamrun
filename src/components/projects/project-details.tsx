@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ExternalLinkArrow } from "@/components/shared/external-link-arrow";
+import { SiteAnchor } from "@/components/shared/site-anchor";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -51,14 +52,14 @@ export function ProjectDetails({ project }: { project: Project }) {
       {milestone && (
         <p className="mt-1 text-sm">
           <strong>{milestone.value}</strong> · {milestone.period} ·{" "}
-          <a
+          <SiteAnchor
             className="group text-muted-foreground transition-colors hover:text-foreground"
             href={milestone.source}
           >
             Source
             <span className="sr-only"> for {project.name} milestone</span>
             <ExternalLinkArrow href={milestone.source} />
-          </a>
+          </SiteAnchor>
         </p>
       )}
     </>
@@ -85,7 +86,7 @@ export function ProjectLinks({
     >
       {project.links.map(({ label, href }) => (
         <li key={`${label}:${href}`}>
-          <a
+          <SiteAnchor
             className={cn(
               "group wrap-anywhere text-muted-foreground transition-colors hover:text-foreground",
               isMetadata &&
@@ -96,7 +97,7 @@ export function ProjectLinks({
             {label}
             <span className="sr-only"> for {project.name}</span>
             <ExternalLinkArrow href={href} />
-          </a>
+          </SiteAnchor>
         </li>
       ))}
     </ul>

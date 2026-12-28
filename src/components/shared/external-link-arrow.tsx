@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
-import { site } from "@/lib/site";
+import { isExternalLink } from "@/lib/site";
 
 export function ExternalLinkArrow({
   href,
@@ -9,14 +9,7 @@ export function ExternalLinkArrow({
   href?: string;
   className?: string;
 }) {
-  const url = href ? URL.parse(href, site.url) : null;
-  if (
-    !url ||
-    (url.protocol !== "https:" && url.protocol !== "http:") ||
-    url.origin === site.url
-  ) {
-    return null;
-  }
+  if (!isExternalLink(href)) return null;
 
   return (
     <ArrowUpRight

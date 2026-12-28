@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ExternalLinkArrow } from "@/components/shared/external-link-arrow";
+import { SiteAnchor } from "@/components/shared/site-anchor";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table as UITable } from "@/components/ui/table";
@@ -32,10 +33,14 @@ export function ArticleLink({
   ...props
 }: ComponentPropsWithoutRef<"a">) {
   return (
-    <a {...props} className={cn("group link-underline", className)} href={href}>
+    <SiteAnchor
+      {...props}
+      className={cn("group link-underline", className)}
+      href={href}
+    >
       {children}
       <ExternalLinkArrow href={href} className="mb-[1.5px]" />
-    </a>
+    </SiteAnchor>
   );
 }
 

@@ -1,3 +1,4 @@
+import { externalLinkUrl } from "@/lib/external-links.mjs";
 import { getSiteOrigin } from "@/lib/site-origin";
 
 type SiteLink = { label: string; href: string };
@@ -37,4 +38,8 @@ export const site: SiteConfig = {
 
 export function siteUrl(path: string) {
   return new URL(path, site.url).href;
+}
+
+export function isExternalLink(href?: string) {
+  return externalLinkUrl(href, site.url) !== null;
 }

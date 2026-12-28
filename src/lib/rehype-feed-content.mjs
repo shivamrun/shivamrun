@@ -1,11 +1,16 @@
 import { toHtml } from "hast-util-to-html";
+import { addSiteReferral } from "./external-links.mjs";
 import { mdxExport } from "./mdx-export.mjs";
 
 function feedUrl(value, articleUrl, isLink) {
   if (typeof value !== "string") return;
   const url = URL.parse(value, articleUrl);
   if (!url) return;
-  if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+  if (url.protocol === "http:" || url.protocol === "https:") {
+    return isLink && url.origin !== articleUrl.origin
+      ? addSiteReferral(url)
+      : url.href;
+  }
   if (isLink && (url.protocol === "mailto:" || url.protocol === "tel:")) {
     return url.href;
   }

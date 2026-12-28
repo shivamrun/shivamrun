@@ -10,6 +10,7 @@ import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { CopyButton } from "@/components/shared/copy-button";
+import { SiteAnchor } from "@/components/shared/site-anchor";
 import { Textarea } from "@/components/ui/textarea";
 
 const actionClassName =
@@ -79,12 +80,7 @@ export function AskAi({
 
             return (
               <li key={name}>
-                <a
-                  href={target.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={actionClassName}
-                >
+                <SiteAnchor href={target.href} className={actionClassName}>
                   <Image
                     alt=""
                     src={logo}
@@ -100,7 +96,7 @@ export function AskAi({
                     aria-hidden="true"
                     className="size-3 text-muted-foreground"
                   />
-                </a>
+                </SiteAnchor>
               </li>
             );
           })}
