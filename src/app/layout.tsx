@@ -6,6 +6,7 @@ import { HomeNav } from "@/components/home/home-nav";
 import { ContactLinks } from "@/components/layout/contact-links";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
+import { Analytics } from "@vercel/analytics/next"
 
 const geist = Geist({
   subsets: ["latin"],
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
