@@ -40,6 +40,7 @@ function parsePost(path: string) {
     frontmatter,
     readingTime,
     articleHeadings,
+    feedHtml,
   } = postFiles(path);
 
   if (draftFrontmatter.safeParse(frontmatter).success) return null;
@@ -68,6 +69,7 @@ function parsePost(path: string) {
       coverImage && coverAlt ? { src: coverImage, alt: coverAlt } : undefined,
     socialImage,
     headings: articleHeadings ?? [],
+    feedHtml,
     Content,
   };
 }
@@ -79,6 +81,14 @@ const publishedPosts = postFiles
   .map(parsePost)
   .filter((post) => post !== null)
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+const slugs = new Set<string>();
+for (const { slug } of publishedPosts) {
+  if (slugs.has(slug)) {
+    throw new Error(`Multiple published posts use the slug "${slug}".`);
+  }
+  slugs.add(slug);
+}
 
 export function getPublishedPosts(): readonly Post[] {
   return publishedPosts;

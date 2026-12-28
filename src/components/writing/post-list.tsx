@@ -1,15 +1,8 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { ItemGroup } from "@/components/ui/item";
 import { formatDate } from "@/lib/format-date";
 import { type Post, postHref } from "@/lib/posts";
-import { site } from "@/lib/site";
 
 export function PostList({
   posts,
@@ -24,16 +17,6 @@ export function PostList({
         <EmptyHeader>
           <EmptyTitle>No posts yet.</EmptyTitle>
         </EmptyHeader>
-        {site.rss && (
-          <EmptyContent>
-            <a
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-              href={site.rss}
-            >
-              Subscribe via RSS
-            </a>
-          </EmptyContent>
-        )}
       </Empty>
     );
   }

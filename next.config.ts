@@ -17,26 +17,27 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({
-  options: {
-    remarkPlugins: [
-      "remark-frontmatter",
-      "remark-mdx-frontmatter",
-      "remark-gfm",
-      "remark-reading-time",
-      "remark-reading-time/mdx",
-      resolve("src/lib/remark-article-headings.mjs"),
-    ],
-    rehypePlugins: [
-      [
-        resolve("src/lib/rehype-shiki.mjs"),
-        { addLanguageClass: true, stripEndNewline: false },
-      ],
-    ],
-  },
-});
-
 export default function config(phase: string) {
-  if (phase === PHASE_PRODUCTION_BUILD) getSiteOrigin(true);
+  const origin = getSiteOrigin(phase === PHASE_PRODUCTION_BUILD);
+  const withMDX = createMDX({
+    extension: /\.mdx?$/,
+    options: {
+      remarkPlugins: [
+        "remark-frontmatter",
+        "remark-mdx-frontmatter",
+        "remark-gfm",
+        "remark-reading-time",
+        "remark-reading-time/mdx",
+        resolve("src/lib/remark-article-headings.mjs"),
+      ],
+      rehypePlugins: [
+        [resolve("src/lib/rehype-feed-content.mjs"), { origin }],
+        [
+          resolve("src/lib/rehype-shiki.mjs"),
+          { addLanguageClass: true, stripEndNewline: false },
+        ],
+      ],
+    },
+  });
   return withMDX(nextConfig);
 }

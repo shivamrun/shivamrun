@@ -12,6 +12,7 @@ type MdxContext = {
     frontmatter?: unknown;
     readingTime: { minutes: number };
     articleHeadings?: ArticleHeading[];
+    feedHtml?: string;
   };
 };
 
@@ -19,7 +20,7 @@ declare const require: {
   context(directory: string, recursive: boolean, filter: RegExp): MdxContext;
 };
 
-export const postFiles = require.context("../content/posts", false, /\.mdx$/);
+export const postFiles = require.context("../content/posts", false, /\.mdx?$/);
 export const projectFiles = require.context(
   "../content/projects",
   false,

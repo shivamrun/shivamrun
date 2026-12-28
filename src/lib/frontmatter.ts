@@ -13,7 +13,7 @@ export const sitePath = nonEmptyText.refine(
 );
 
 export function contentSlug(file: string) {
-  const slug = file.slice(file.lastIndexOf("/") + 1, -4);
+  const slug = file.slice(file.lastIndexOf("/") + 1).replace(/\.mdx?$/, "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error(`${file}: use a lowercase, hyphenated filename.`);
   }
