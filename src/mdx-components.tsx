@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/mdx/mdx-code-block";
 import {
   ArticleLink,
   articleHeading,
+  Blockquote,
   Callout,
   Demo,
   Table,
@@ -24,6 +25,7 @@ const components: MDXComponents = {
   Demo,
   Figure,
   a: ArticleLink,
+  blockquote: Blockquote,
   h1: articleHeading("h1"),
   h2: articleHeading("h2"),
   h3: articleHeading("h3"),

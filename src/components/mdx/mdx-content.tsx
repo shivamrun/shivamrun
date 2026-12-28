@@ -16,7 +16,6 @@ export function ArticleBody({ children }: { children: ReactNode }) {
         "[&_:is(p:has(code),li:has(>code))]:leading-[1.9]",
         "[&_li]:text-muted-foreground",
         "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:ps-5 [&_:is(ol,ul)>li+li]:mt-1.5",
-        "[&_blockquote]:ps-3 sm:[&_blockquote]:ps-4",
         "[&_:is(iframe,img,video)]:max-w-full [&_:is(img,video)]:h-auto",
         "[&_code:not(pre_*)]:rounded-sm [&_code:not(pre_*)]:bg-muted [&_code:not(pre_*)]:px-1 [&_code:not(pre_*)]:py-0.5 [&_code:not(pre_*)]:text-[0.875em] [&_code:not(pre_*)]:text-foreground",
       ].join(" ")}
@@ -41,6 +40,21 @@ export function ArticleLink({
       {children}
       <ExternalLinkArrow href={href} className="mb-[1.5px]" />
     </SiteAnchor>
+  );
+}
+
+export function Blockquote({
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"blockquote">) {
+  return (
+    <blockquote
+      {...props}
+      className={cn(
+        "rounded-e-md border-s-2 border-primary bg-muted/60 px-3.5 py-2 sm:px-4.5 [&>*+*]:mt-1",
+        className,
+      )}
+    />
   );
 }
 

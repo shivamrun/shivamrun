@@ -18,11 +18,11 @@ Open [localhost:3000](http://localhost:3000).
 1. Edit `src/lib/site.ts` to set your name, site title, bio, and profile links. Add a `currently` note if you want one on Home.
 2. Set `NEXT_PUBLIC_SITE_URL` to your public origin before running a production build. Set it in `.env.local` for local builds and in your deployment's build environment for deployed builds. Development defaults to `http://localhost:3000`. The origin is used for canonical URLs, feed entries, the sitemap, and sharing previews. Optionally set `SITE_CONTACT_EMAIL` to show an Email link.
 3. Put your favicon and sharing image in `public/`, then update `icon` and `previewImage` in the site configuration. The included preview is a 1200 × 630 PNG.
-4. Remove the starter article and project files when you have your own content.
+4. Remove the starter article when you have your own writing.
 
 ## Projects
 
-Create a write-up in `src/content/projects/<slug>.mdx` with YAML frontmatter containing `name`, `description`, and `section` (`selected` or `open-source`). The lowercase, hyphenated filename sets the URL under `/project/`. Use `featured: true` to make a selected project eligible for Home. Lower `order` values display first, followed by projects without an order. Projects with the same order sort by slug. See `example-project.mdx` for links and other optional fields. For `artwork.src`, use a root-relative path like `/icons/project.png` or an absolute HTTP or HTTPS URL.
+Create a write-up in `src/content/projects/<slug>.mdx` with YAML frontmatter containing `name` and `description`. The lowercase, hyphenated filename sets the URL under `/project/`. Add project tags to `categories`, including `Open Source` where applicable. Use `featured: true` to make a project eligible for Selected works on Home. Lower `order` values display first, followed by projects without an order. Projects with the same order sort by slug. Each entry in the optional `links` list has a `label` and an `href`. For `artwork.src`, use a root-relative path like `/icons/project.png` or an absolute HTTP or HTTPS URL.
 
 ## Writing
 

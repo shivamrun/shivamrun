@@ -9,7 +9,6 @@ import { PortfolioIcon } from "@/components/shared/portfolio-icon";
 import { ItemGroup } from "@/components/ui/item";
 import { projectsWithCaseStudies } from "@/lib/project-case-studies";
 import { type Project, projectHref } from "@/lib/projects";
-import { cn } from "@/lib/utils";
 
 function ProjectItem({
   project,
@@ -69,7 +68,7 @@ function ProjectSection({
   if (entries.length === 0 && !showAllLink) return null;
 
   return (
-    <section className={cn("[&+section]:mt-4", className)}>
+    <section className={className}>
       {title && (
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 className="text-lg font-semibold">{title}</h2>
@@ -119,22 +118,16 @@ export function ProjectShowcase({
   if (projects.length === 0) return null;
 
   const onHome = variant === "home";
-  const selected = projects.filter(
-    (project) =>
-      project.section === "selected" && (!onHome || project.featured),
-  );
-  const openSource = projects.filter(
-    (project) => project.section === "open-source",
-  );
+  const entries = onHome
+    ? projects.filter((project) => project.featured).slice(0, 3)
+    : projects;
 
   return (
-    <div className={onHome ? undefined : "mt-4"}>
-      <ProjectSection
-        entries={onHome ? selected.slice(0, 3) : selected}
-        showAllLink={onHome}
-        title={onHome ? "Selected works" : undefined}
-      />
-      {!onHome && <ProjectSection entries={openSource} title="Open Source" />}
-    </div>
+    <ProjectSection
+      className={onHome ? undefined : "mt-4"}
+      entries={entries}
+      showAllLink={onHome}
+      title={onHome ? "Selected works" : undefined}
+    />
   );
 }

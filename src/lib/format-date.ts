@@ -1,8 +1,20 @@
 const dateFormatter = new Intl.DateTimeFormat("en", {
   dateStyle: "medium",
-  timeZone: "UTC",
+  timeZone: "Asia/Kolkata",
 });
 
-export function formatDate(date: string) {
-  return dateFormatter.format(new Date(date));
+const dateTimeFormatter = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Kolkata",
+  timeZoneName: "short",
+});
+
+export function formatDate(date: string, { includeTime = false } = {}) {
+  const formatter =
+    includeTime && date.includes("T") ? dateTimeFormatter : dateFormatter;
+  return formatter.format(new Date(date));
 }

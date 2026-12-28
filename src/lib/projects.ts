@@ -21,7 +21,7 @@ export const projectFrontmatter = z.strictObject({
   name: nonEmptyText,
   description: nonEmptyText,
   date: nonEmptyText.pipe(z.iso.date()).optional(),
-  section: z.enum(["selected", "open-source"]),
+  section: z.enum(["selected", "open-source"]).optional(),
   order: z.int().nonnegative().default(Number.MAX_SAFE_INTEGER),
   featured: z.boolean().optional(),
   highlights: z.array(nonEmptyText).optional(),

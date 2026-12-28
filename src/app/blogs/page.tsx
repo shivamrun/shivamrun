@@ -14,7 +14,7 @@ export default function WritingPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h1 className="text-3xl font-semibold wrap-anywhere">
+        <h1 className="text-3xl md:text-4xl font-semibold wrap-anywhere leading-normal">
           Notes on what I’m learning
         </h1>
         {site.rss && (

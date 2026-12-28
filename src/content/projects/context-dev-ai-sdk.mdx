@@ -1,0 +1,389 @@
+---
+name: Context.dev AI SDK
+date: 2026-12-28
+description: Web search, scraping, crawling, website mapping, and document parsing tools for the Vercel AI SDK.
+order: 3
+featured: true
+categories: [Context.dev, Vercel AI SDK, TypeScript, Open Source]
+links:
+  - label: GitHub
+    href: https://github.com/evensurface/context-dev-ai-sdk
+  - label: npm
+    href: https://www.npmjs.com/package/@evensurface/context-dev-ai-sdk
+artwork:
+  kind: icon
+  src: /icons/context.dev.png
+---
+
+`@evensurface/context-dev-ai-sdk` is an open-source TypeScript integration that brings [Context.dev](https://context.dev) to applications built with the [Vercel AI SDK](https://ai-sdk.dev).
+
+It provides tools for web search, webpage scraping, website mapping, crawling, and document parsing. Developers can use these tools directly in AI agents without implementing their own tool definitions or managing Context.dev API requests.
+
+## Installation
+
+Install the package alongside the Vercel AI SDK using your preferred package manager.
+
+```bash
+pnpm add @evensurface/context-dev-ai-sdk ai
+```
+
+The package requires:
+
+- Node.js 22.12 or later
+- Vercel AI SDK 7.x (7.1.20 or later)
+
+## Quickstart
+
+Give an AI application access to web search by passing `contextSearch()` to the AI SDK.
+
+```ts
+import { generateText, isStepCount } from "ai";
+import { contextSearch } from "@evensurface/context-dev-ai-sdk";
+
+const { text } = await generateText({
+  model: "openai/gpt-5-mini",
+  tools: {
+    search: contextSearch(), // search the web
+  },
+  stopWhen: isStepCount(3),
+  prompt: "Find the latest Node.js LTS release and summarize what's new.",
+});
+
+console.log(text);
+```
+
+The model can decide when to search the web and use the returned information to generate its response.
+
+This example uses [Vercel AI Gateway](https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway), which requires an `AI_GATEWAY_API_KEY`. You can also use any compatible AI SDK model provider that supports tool calling.
+
+## Authentication
+
+Create an API key from your [Context.dev dashboard](https://www.context.dev/dashboard/api-keys) and add it to your server environment.
+
+```dotenv
+CONTEXT_DEV_API_KEY=your_api_key
+```
+
+The tools automatically use this environment variable when an API key is not explicitly provided.
+
+You can also configure authentication directly through `clientOptions`.
+
+```ts
+import { contextSearch } from "@evensurface/context-dev-ai-sdk";
+
+const search = contextSearch({
+  clientOptions: {
+    apiKey: process.env.CONTEXT_DEV_API_KEY,
+  },
+});
+```
+
+Keep API keys on the server rather than exposing them to client-side applications.
+
+### Using Context.dev without an API key
+
+Basic web search and webpage scraping in Markdown or HTML are available without a Context.dev API key, subject to the [keyless usage limits](https://docs.context.dev/keyless).
+
+Advanced functionality, including search highlights, structured JSON extraction, website mapping, crawling, and document parsing, requires authentication.
+
+Keyless Context.dev usage does not remove authentication requirements for your model provider.
+
+## Available tools
+
+| Tool | Description | Keyless |
+| --- | --- | --- |
+| `contextSearch` | Search the web for relevant information | Basic search |
+| `contextScrape` | Extract webpage content as Markdown, HTML, or JSON | Markdown and HTML |
+| `contextMap` | Discover URLs within a website | No |
+| `contextCrawl` | Retrieve content from multiple webpages | No |
+| `contextParse` | Convert files into Markdown | No |
+
+Each tool can be used independently or combined with other AI SDK tools.
+
+## Web search
+
+The `contextSearch` tool enables AI agents to retrieve relevant information from the web.
+
+```ts
+import { contextSearch } from "@evensurface/context-dev-ai-sdk";
+
+const search = contextSearch({
+  searchOptions: {
+    limit: 5,
+    index: {
+      includeDomains: ["typescriptlang.org"],
+    },
+  },
+});
+```
+
+The model provides the search query. Search results contain URLs, titles, descriptions, and publication dates when available.
+
+The tool supports:
+
+- Result limits
+- Domain filtering
+- Language filtering
+- Date filtering
+- Content highlights with an API key
+
+This is useful for research assistants, search-enabled chatbots, and applications that need information beyond the model's training data.
+
+[Search API reference](https://docs.context.dev/api-reference/web-scraping/search)
+
+## Webpage scraping
+
+The `contextScrape` tool allows AI agents to retrieve content from public webpages.
+
+### Markdown
+
+Markdown is the default output format.
+
+```ts
+import { contextScrape } from "@evensurface/context-dev-ai-sdk";
+
+const scrape = contextScrape();
+```
+
+### HTML
+
+Configure the tool to return HTML when the structure of the original page is important.
+
+```ts
+import { contextScrape } from "@evensurface/context-dev-ai-sdk";
+
+const scrape = contextScrape({
+  scrapeOptions: {
+    formats: {
+      html: true,
+    },
+  },
+});
+```
+
+### Structured data extraction
+
+Structured JSON extraction allows an application to define the information it wants to retrieve using JSON Schema.
+
+```ts
+import { contextScrape } from "@evensurface/context-dev-ai-sdk";
+
+const scrape = contextScrape({
+  scrapeOptions: {
+    formats: {
+      json: true,
+    },
+    jsonParams: {
+      schema: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          summary: { type: "string" },
+        },
+        required: ["title", "summary"],
+      },
+    },
+  },
+});
+```
+
+Structured extraction requires a Context.dev API key.
+
+Multiple output formats can be requested in a single operation. Each requested format reports its own success or failure, allowing successful results to be retained even if another format fails.
+
+Main-content filtering is enabled by default and can be disabled through `scrapeOptions.sharedParams.mainContentOnly`.
+
+[Scrape API reference](https://docs.context.dev/api-reference/web-scraping/scrape)
+
+## Website mapping
+
+The `contextMap` tool discovers URLs within a website without retrieving the complete content of every page.
+
+```ts
+import { contextMap } from "@evensurface/context-dev-ai-sdk";
+
+const map = contextMap({
+  mapOptions: {
+    maxLinks: 20,
+    urlRegex: "/docs/",
+    excludeUrlRegex: "/archive/",
+  },
+});
+```
+
+The tool supports filtering URLs by patterns and ranking discovered pages by topic.
+
+Website mapping is useful when an agent needs to discover documentation, identify relevant pages, or decide which URLs to scrape next.
+
+[Map API reference](https://docs.context.dev/api-reference/web-scraping/map)
+
+## Website crawling
+
+The `contextCrawl` tool retrieves Markdown content from multiple linked webpages.
+
+```ts
+import { contextCrawl } from "@evensurface/context-dev-ai-sdk";
+
+const crawl = contextCrawl({
+  crawlOptions: {
+    maxPages: 5,
+    maxDepth: 1,
+    urlRegex: "/docs/",
+    timeoutOpts: {
+      milliseconds: 20_000,
+      behavior: "return-partial",
+    },
+  },
+  maxCharacters: 15_000,
+});
+```
+
+Applications can configure:
+
+- Maximum number of pages
+- Maximum crawling depth
+- URL filtering
+- Server-side timeouts
+- Text output limits
+- Main-content filtering
+
+Unlike scraping, which retrieves an individual webpage, crawling allows an agent to collect information across multiple pages of a website.
+
+The returned output includes page results and crawl metadata. Check each page's success status before using its content.
+
+[Crawl API reference](https://docs.context.dev/api-reference/web-scraping/crawl)
+
+## Document parsing
+
+The `contextParse` tool converts application-provided files into Markdown that AI models can process.
+
+```ts
+import { contextParse } from "@evensurface/context-dev-ai-sdk";
+
+function createDocumentTool(file: File) {
+  return contextParse({
+    file,
+    parseOptions: {
+      extension: "pdf",
+      ocr: true,
+    },
+  });
+}
+```
+
+The application provides the file when creating the tool, while the model invokes the tool with an empty input object.
+
+Files must be non-empty and cannot exceed 50 MiB.
+
+PDF parsing supports options such as:
+
+- Selecting a page range
+- Optical character recognition (OCR)
+- Forced OCR for selected pages
+- Numbered page markers
+- Figure descriptions
+
+This makes document parsing useful for document assistants, research workflows, and retrieval-augmented generation applications.
+
+[Parse API reference](https://docs.context.dev/api-reference/utility/parse)
+
+## Combining multiple tools
+
+AI agents can use multiple Context.dev tools within the same application.
+
+The following example combines web search and webpage scraping to build a research agent.
+
+```ts
+import { generateText, isStepCount } from "ai";
+import {
+  contextSearch,
+  contextScrape,
+} from "@evensurface/context-dev-ai-sdk";
+
+const { text } = await generateText({
+  model: "openai/gpt-5-mini",
+  tools: {
+    search: contextSearch({
+      searchOptions: {
+        limit: 3,
+      },
+    }),
+    scrape: contextScrape({
+      maxCharacters: 8_000,
+    }),
+  },
+  stopWhen: isStepCount(5),
+  prompt: `
+    Research how to run TypeScript directly in Node.js.
+    Read the official documentation and cite your sources.
+  `,
+});
+
+console.log(text);
+```
+
+The model can search for relevant sources, retrieve webpage content, and use that information to generate a response.
+
+## Configuration
+
+All tools accept shared Context.dev SDK configuration through `clientOptions`.
+
+```ts
+import { contextSearch } from "@evensurface/context-dev-ai-sdk";
+
+const search = contextSearch({
+  clientOptions: {
+    timeout: 30_000,
+    maxRetries: 2,
+  },
+});
+```
+
+| Option | Description |
+| --- | --- |
+| `apiKey` | Explicit API key or keyless configuration |
+| `baseURL` | Custom Context.dev API base URL |
+| `timeout` | Request timeout in milliseconds |
+| `maxRetries` | Maximum number of request retries |
+| `fetch` | Custom fetch implementation |
+
+When `apiKey` is omitted, the SDK uses `CONTEXT_DEV_API_KEY` when available. Passing `null` explicitly enables keyless access.
+
+The tools also support AI SDK cancellation and propagate errors from the underlying Context.dev SDK.
+
+### Controlling output size
+
+Applications can use `maxCharacters` to limit how much text is returned to the model.
+
+| Tool | Default limit | Scope |
+| --- | --- | --- |
+| `contextScrape` | 20,000 | Per text format |
+| `contextCrawl` | 20,000 | Across crawled pages |
+| `contextParse` | 20,000 | Per document |
+
+Limiting tool output helps manage model context usage when processing large webpages, websites, or documents.
+
+## Example application
+
+I built a Next.js chat application demonstrating how Context.dev can be integrated into a real AI SDK workflow.
+
+The application supports:
+
+- Streamed AI responses
+- Web search and tool execution
+- Live search activity
+- Source links from search results
+
+The [example application](https://github.com/shivamrun/context-dev-ai-sdk-demo) is available on GitHub.
+
+## Resources
+
+- [GitHub repository](https://github.com/evensurface/context-dev-ai-sdk)
+- [npm package](https://www.npmjs.com/package/@evensurface/context-dev-ai-sdk)
+- [Context.dev documentation](https://docs.context.dev)
+- [Context.dev TypeScript SDK](https://docs.context.dev/sdks/typescript)
+- [Vercel AI SDK documentation](https://ai-sdk.dev/docs)
+
+> This is a community-maintained integration released under the MIT license.
+>
+> I am also a Context.dev ambassador.

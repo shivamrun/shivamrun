@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export function HomeIntro() {
   return (
     <section aria-labelledby="home-greeting" className="space-y-4">
-      <h1 className="text-3xl font-semibold" id="home-greeting">
+      <h1 className="text-3xl md:text-4xl font-semibold leading-normal" id="home-greeting">
         Hi, I’m {site.ownerName}
       </h1>
       <div className="space-y-3 [&_p]:text-muted-foreground text-base mt-4 sm:mt-8">

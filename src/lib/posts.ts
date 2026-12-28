@@ -17,7 +17,9 @@ const postFrontmatter = z
     draft: z.literal(false).optional(),
     title: nonEmptyText,
     summary: nonEmptyText,
-    date: nonEmptyText.pipe(z.iso.date()),
+    date: nonEmptyText.pipe(
+      z.union([z.iso.date(), z.iso.datetime({ offset: true })]),
+    ),
     author: nonEmptyText.optional(),
     tags: z.array(nonEmptyText).default([]),
     coverImage: nonEmptyText.optional(),
@@ -80,7 +82,9 @@ const publishedPosts = postFiles
   .keys()
   .map(parsePost)
   .filter((post) => post !== null)
-  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  .sort(
+    (a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug),
+  );
 
 const slugs = new Set<string>();
 for (const { slug } of publishedPosts) {

@@ -23,14 +23,14 @@ export function DetailHeader({
 
   return (
     <header className="mb-6 flex flex-col wrap-anywhere sm:mb-8">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl leading-normal">
         {title}
       </h1>
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:order-first sm:mb-4 sm:gap-3 sm:text-sm">
         {frontmatter.date && (
           <time dateTime={frontmatter.date}>
-            {formatDate(frontmatter.date)}
+            {formatDate(frontmatter.date, { includeTime: isPost })}
           </time>
         )}
 
