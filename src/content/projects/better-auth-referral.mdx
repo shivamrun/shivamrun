@@ -1,0 +1,297 @@
+---
+name: Better Auth Referral
+date: 2026-12-27
+description: A Better Auth plugin for referral codes, signup attribution, multi-step referrals, and referral tracking.
+order: 3
+featured: true
+categories: [Better Auth, TypeScript, Open Source]
+links:
+  - label: GitHub
+    href: https://github.com/evensurface/better-auth-referral
+  - label: npm
+    href: https://www.npmjs.com/package/@evensurface/better-auth-referral
+  - label: Tweet
+    href: https://x.com/shivamrun/status/2076629291186671916
+artwork:
+  kind: icon
+  src: /icons/better-auth.com.jpg
+---
+
+![cover](https://github.com/evensurface/better-auth-referral/raw/main/cover.png)
+
+`@evensurface/better-auth-referral` is an open-source plugin I built that adds user-to-user referrals to any app built with [Better Auth](https://better-auth.com).
+
+So instead of building a whole referral system on the side, you get referral codes, signup attribution, referral progress and reward callbacks right inside the auth setup you already have.
+
+## Features
+
+- Unique referral codes generated on demand
+- Referral attribution during email and OAuth signup
+- Configurable multi-step referral completion
+- Referral statistics and paginated referred-user lists
+- Optional email masking
+- Customizable referral code keys
+- Lifecycle callbacks for custom rewards and analytics
+- Typed server and client APIs
+
+## Installation
+
+The plugin requires Better Auth `^1.6.23` and Zod `^4.0.0`. If you already have compatible versions, you only need to add the plugin.
+
+```bash
+pnpm add @evensurface/better-auth-referral "better-auth@^1.6.23" "zod@^4.0.0"
+```
+
+## Server configuration
+
+Add the referral plugin to your Better Auth config:
+
+```ts
+import { betterAuth } from "better-auth";
+import { betterAuthReferral } from "@evensurface/better-auth-referral";
+
+export const auth = betterAuth({
+  plugins: [
+    betterAuthReferral({
+      maskReferredUserEmail: true,
+    }),
+  ],
+});
+```
+
+After adding it, run your usual Better Auth database generation and migration. If you're upgrading from an older version that didn't have multi-step referrals, you'll need to regenerate and apply the schema so the new referral completion fields and the step completion model get added.
+
+## Client configuration
+
+Then register the client plugin so you can use the referral stuff from your app:
+
+```ts
+import { createAuthClient } from "better-auth/client";
+import { betterAuthReferralClient } from "@evensurface/better-auth-referral";
+
+export const authClient = createAuthClient({
+  plugins: [betterAuthReferralClient()],
+});
+```
+
+## How referrals work
+
+Every user can get a unique eight-character referral code. The plugin creates one for users who sign up through a referral. For anyone who doesn't have a code yet, it generates one the first time they request their referral dashboard or referral list.
+
+### Email signup
+
+With email and password signup enabled, pass the referrer's code in the request header.
+
+```ts
+await authClient.signUp.email(
+  {
+    name: "Ada Lovelace",
+    email: "ada@example.com",
+    password: "password123",
+  },
+  {
+    headers: {
+      "x-referral-code": "ABCD1234",
+    },
+  },
+);
+```
+
+The plugin validates the code before signup and records the referral only if Better Auth creates a session during that same request. If you set `emailAndPassword.autoSignIn` to `false` or require email verification before sign-in, signup can succeed without recording the referral. Verifying the email later won't recover it.
+
+### OAuth signup
+
+```ts
+await authClient.signIn.social({
+  provider: "github",
+  requestSignUp: true,
+  additionalData: {
+    "x-referral-code": "ABCD1234",
+  },
+});
+```
+
+With OAuth, the referral only gets recorded when `requestSignUp` is turned on and the flow actually creates a new user. If someone passes a referral code during a normal OAuth sign-in, it just gets ignored.
+
+### Referral code validation
+
+A referral code must be exactly eight characters long, using only `A–Z` and `0–9`. For email signup and OAuth requests with `requestSignUp: true`, a malformed or unknown code triggers a `BAD_REQUEST` error. An empty or omitted code lets signup proceed as usual.
+
+### Custom referral code key
+
+By default the plugin looks for the code under the `x-referral-code` key, but you can change that in the config:
+
+```ts
+betterAuthReferral({
+  referralCodeKey: "x-invite-code",
+});
+```
+
+Whatever key you set is used as the request header for email signup and as the key inside `additionalData` for OAuth signup.
+
+## Multi-step referrals
+
+By default a referral counts as completed as soon as the referred signup is recorded. But a signup alone doesn't always mean the referral actually worked, and a lot of apps want the referred user to do something more first, like verify their email, make a purchase or start a subscription.
+
+So the plugin lets you define the steps a referral needs before it counts as completed:
+
+```ts
+betterAuthReferral({
+  steps: ["email_verified", "first_purchase"],
+  afterReferralCompleted: async ({ referrerUser, referredUser }) => {
+    // Grant rewards to the referrer.
+  },
+});
+```
+
+There's always a built-in `sign_up` step, and it gets completed automatically when the referred user signs up. Your own step names need to be unique, non-empty strings without spaces at the start or end, and you can't use `sign_up` since that one's reserved for the built-in step.
+
+### Completing referral steps
+
+Steps get recorded from your trusted server-side code:
+
+```ts
+await auth.api.markReferralStepComplete({
+  body: {
+    referredUserId: user.id,
+    step: "first_purchase",
+    metadata: {
+      orderId: "order_123",
+    },
+  },
+});
+```
+
+`markReferralStepComplete` is server-only, so you can call it from your backend, webhooks, background jobs or event handlers. The plugin won't complete your custom steps on its own, your app has to record them when those things actually happen.
+
+A referral stays pending until every required step is done. If the same step gets completed twice the second one is ignored, and steps you didn't configure get rejected. Once all the required steps are in, the referral moves to `completed` and gets a completion timestamp. This way you're rewarding people for real activity and not just for signups.
+
+## Referral dashboard
+
+There's a typed endpoint that gives you the signed-in user's referral code and stats:
+
+```ts
+const result = await authClient.getMyReferralDashboard();
+```
+
+The response has:
+
+- Unique referral code
+- Total referrals
+- Completed referrals
+- Pending referrals
+- Users referred today
+
+And if the user doesn't have a referral code yet, the endpoint creates one for them automatically.
+
+## List referrals
+
+You can also get a paginated list of everyone the signed-in user has referred:
+
+```ts
+const result = await authClient.listReferrals({
+  query: {
+    limit: 20,
+    offset: 0,
+  },
+});
+```
+
+Each referral comes with:
+
+- Referral status
+- Creation and completion timestamps
+- Required, completed, and remaining steps
+- Referral progress
+- Referred user's profile information
+
+Results come back newest first, and the endpoint uses offset-based pagination:
+
+| Parameter | Default | Range |
+| --- | --- | --- |
+| `limit` | `20` | 1–100 |
+| `offset` | `0` | 0 or greater |
+
+With these two endpoints you can build a full referral dashboard without writing any separate referral APIs yourself.
+
+## Email masking
+
+If you don't want to show referred users' full emails, you can mask part of them in the referral list responses:
+
+```ts
+betterAuthReferral({
+  maskReferredUserEmail: true,
+});
+```
+
+So an email like `john@example.com` comes back like this:
+
+```txt
+j***@example.com
+```
+
+That way you can still show who got referred without exposing their whole email address.
+
+## Lifecycle callbacks
+
+The plugin gives you callbacks for the different stages of a referral:
+
+| Callback | Description |
+| --- | --- |
+| `afterSuccessfulSignUp` | Runs after a referred signup is recorded. |
+| `afterReferralStepCompleted` | Runs when a new referral step is completed. |
+| `afterReferralCompleted` | Runs when all required referral steps are completed. |
+
+```ts
+betterAuthReferral({
+  steps: ["email_verified", "first_purchase"],
+
+  afterSuccessfulSignUp: async (referrerUser, referredUser) => {
+    // Send notifications or record signup analytics.
+  },
+
+  afterReferralStepCompleted: async (payload) => {
+    // Track referral progress.
+  },
+
+  afterReferralCompleted: async ({ referrerUser, referredUser }) => {
+    // Grant credits, discounts, or other rewards.
+  },
+});
+```
+
+If a step gets completed twice, the step callback won't fire again. And if one of your callbacks throws, the error is ignored, so it won't break the user's signup or the step completion request. That also means the plugin can't guarantee your reward actually went through, so handle reward failures and retries on your side.
+
+If you're using multi-step referrals, `afterReferralCompleted` is the one you want for giving out the final reward. The plugin takes care of tracking who referred who and when it's completed, and how you reward people is completely up to you.
+
+## Database schema
+
+The plugin adds three models to your Better Auth schema:
+
+| Model | Purpose |
+| --- | --- |
+| `referralCode` | Stores unique user referral codes. |
+| `referrals` | Records referral relationships and completion status. |
+| `referralStepCompletion` | Tracks individual referral steps and optional metadata. |
+
+They're all handled through Better Auth's normal schema and migration workflow.
+
+## Use cases
+
+You can use it for pretty much any kind of referral program:
+
+- **SaaS applications:** Reward users with account credits or subscription discounts.
+- **Developer platforms:** Give API credits when referred developers activate their accounts.
+- **E-commerce applications:** Reward referrals once the referred user makes their first purchase.
+- **Membership platforms:** Track referrals that turn into paid memberships.
+- **Consumer applications:** Unlock features or give in-app rewards for successful referrals.
+
+You decide what counts as a successful referral and how rewards work, without having to build referral tracking from scratch.
+
+## Resources
+
+- [GitHub repository](https://github.com/evensurface/better-auth-referral)
+- [npm package](https://www.npmjs.com/package/@evensurface/better-auth-referral)
+- [Better Auth documentation](https://better-auth.com/docs)
+
+The plugin is MIT licensed and maintained as an open-source project under [Even Surface](https://github.com/evensurface).
