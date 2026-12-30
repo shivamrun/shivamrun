@@ -507,7 +507,7 @@ tools: {
 }
 ```
 
-I built this to make all of this easier to use in TypeScript apps, whether you're working on a small side project, a developer tool or a more complex AI agent. If you want to try it yourself, I've put together a [live demo](https://contextdev.shivam.run/) where you can play around with web search.
+I built this to make all of this easier to use in TypeScript apps, whether you're working on a small side project, a developer tool or a more complex AI agent.
 
 The package is open source, so contributions, feedback and feature requests are always welcome.
 
