@@ -17,6 +17,8 @@ export function externalLinkUrl(href, origin) {
 
 /** @param {URL} url */
 export function addSiteReferral(url) {
-  url.searchParams.set("ref", "shivam.run");
+  if (!url.searchParams.has("ref")) {
+    url.searchParams.set("ref", "shivam.run");
+  }
   return url.href;
 }

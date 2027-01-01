@@ -41,7 +41,7 @@ export function Figure({
     <figure>
       <ArticleImage alt={alt} height={height} src={src} width={width} />
       {caption != null && (
-        <figcaption className="mt-2 text-sm text-muted-foreground">
+        <figcaption className="mt-2 text-center text-xs text-muted-foreground wrap-anywhere">
           {caption}
         </figcaption>
       )}

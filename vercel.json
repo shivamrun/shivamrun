@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/moment", "destination": "/moments", "permanent": true },
+    { "source": "/moment/", "destination": "/moments/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/rss.xml",

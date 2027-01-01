@@ -21,6 +21,11 @@ declare const require: {
 };
 
 export const postFiles = require.context("../content/posts", false, /\.mdx?$/);
+export const momentFiles = require.context(
+  "../content/moments",
+  false,
+  /\.mdx$/,
+);
 export const projectFiles = require.context(
   "../content/projects",
   false,
