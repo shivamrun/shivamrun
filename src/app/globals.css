@@ -61,6 +61,7 @@
 
 :root {
   --site-link: light-dark(#526780, #9cacc2);
+  --site-link-hover: light-dark(#263f5b, #fff);
 
   --background: light-dark(#f5f6f7, #090a0d);
   --foreground: light-dark(#292c30, #e2e4e8);
@@ -147,7 +148,7 @@
 @media (hover: hover) {
   a[href]:hover,
   [data-slot="heading-link"]:hover + span {
-    color: #fff;
+    color: var(--site-link-hover);
   }
 
   a[href]:hover code,

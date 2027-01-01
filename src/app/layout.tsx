@@ -1,12 +1,13 @@
+import { Analytics } from "@vercel/analytics/next";
 import { ArrowUp } from "lucide-react";
 import type { Metadata } from "next";
 import { Geist, Rethink_Sans } from "next/font/google";
 import "./globals.css";
 import { HomeNav } from "@/components/home/home-nav";
 import { ContactLinks } from "@/components/layout/contact-links";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
-import { Analytics } from "@vercel/analytics/next"
 
 const geist = Geist({
   subsets: ["latin"],
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Back to top
               <ArrowUp aria-hidden="true" className="size-3 sm:size-3.5" />
             </a>
+            <ThemeToggle />
           </div>
         </footer>
         <Analytics />
